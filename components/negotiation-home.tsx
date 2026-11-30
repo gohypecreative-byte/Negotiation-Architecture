@@ -10,7 +10,7 @@ import { usePathname } from "next/navigation";
 import { BaseHeroBanner } from "./base-hero-banner";
 import { ClosingCta } from "./closing-cta";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, BookOpen, Mail, MapPin, Menu, Users, Wrench, X } from "lucide-react";
+import { ArrowRight, Mail, MapPin, Menu, X } from "lucide-react";
 
 // =========================================================================
 // SECTION 1: HEADER & NAVIGATION
@@ -28,6 +28,7 @@ const NAV_LINKS = [
 ] as const;
 
 const TAGLINE = "Structure. Precision. Influence by Design.";
+const FOOTER_TAGLINE = "Structure · Precision · Influence by Design";
 
 export function SiteHeader({ hideDuringHero = false }: { hideDuringHero?: boolean }) {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -270,58 +271,6 @@ export function TextLink({
 
 const home = source.home;
 
-/** V13 trust strip shown directly below the hero. */
-export function PillarsBar() {
-  const pillars = [
-    {
-      title: "Research-informed",
-      subtitle: "Grounded in doctoral inquiry.",
-      icon: BookOpen,
-    },
-    {
-      title: "Human-centred",
-      subtitle: "Strategy that accounts for people, interests and relationships.",
-      icon: Users,
-    },
-    {
-      title: "Practical by design",
-      subtitle: "Preparation, application and reflection. Never theory alone.",
-      icon: Wrench,
-    },
-  ];
-
-  return (
-    <section className="relative z-20 w-full bg-white py-4 sm:py-7">
-      <div className="mx-auto max-w-[1400px] px-5 sm:px-10">
-        <div className="grid grid-cols-1 divide-y divide-slate-200/70 md:grid-cols-3 md:gap-6 md:divide-y-0 lg:gap-8">
-          {pillars.map((item) => {
-            const Icon = item.icon;
-            return (
-            <div
-              key={item.title}
-              className="flex min-w-0 items-start gap-3.5 py-5 md:px-4 md:py-3 lg:px-6"
-            >
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#C89B59]/10 text-[#C89B59]">
-                <Icon className="h-5 w-5" aria-hidden="true" />
-              </div>
-              <div className="min-w-0">
-              <h4 className="font-sans text-base font-semibold leading-snug text-[#111827]">
-                {item.title}
-              </h4>
-              <p className="mt-1 font-sans text-sm leading-relaxed text-slate-600">
-                {item.subtitle}
-              </p>
-              </div>
-            </div>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-
 export function WhatIsSection() {
   return (
     <section id="why" aria-labelledby="why-heading" className="w-full bg-white py-16 sm:py-24">
@@ -419,9 +368,9 @@ export function ApplicationsSection() {
 }
 
 const ENGAGEMENT_OPTIONS = [
-  { label: "Individual", title: "Executive Coaching & Advisory", text: "Focused support to prepare for important conversations and strengthen personal capability.", action: "Explore coaching" },
-  { label: "Learning pathway", title: "Negotiation Programmes", text: "Structured learning in strategic judgement, behavioural awareness and practical skill.", action: "Explore programmes" },
-  { label: "Organisations", title: "Corporate & Team Development", text: "Workshops and tailored learning that strengthen how teams prepare, communicate and decide.", action: "Explore team learning" },
+  { label: "Individual", title: "Executive Coaching & Advisory", text: "Focused support to prepare for important conversations and strengthen personal capability.", action: "Explore coaching", href: "/advisory-programmes#executive-coaching-advisory" },
+  { label: "Learning pathway", title: "Negotiation Programmes", text: "Structured learning in strategic judgement, behavioural awareness and practical skill.", action: "Explore programmes", href: "/advisory-programmes#negotiation-programmes" },
+  { label: "Organisations", title: "Corporate & Team Development", text: "Workshops and tailored learning that strengthen how teams prepare, communicate and decide.", action: "Explore team learning", href: "/advisory-programmes#corporate-team-development" },
 ];
 
 export function EngagementSection() {
@@ -437,7 +386,7 @@ export function EngagementSection() {
               <p className="font-sans text-sm font-semibold uppercase tracking-wider text-[#A8741F]">{option.label}</p>
               <h3 className="mt-7 font-serif text-2xl font-medium leading-tight text-[#111827] sm:text-[28px]">{option.title}</h3>
               <p className="mt-4 grow font-sans text-base leading-relaxed text-slate-600">{option.text}</p>
-              <Link href="/advisory-programmes#learning-formats" className="mt-8 inline-flex min-h-11 items-center gap-2 self-start border-b border-[#C89B59] font-sans text-sm font-medium text-[#111827] transition-colors hover:text-[#A8741F] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8741F] sm:mt-10">
+              <Link href={option.href} className="mt-8 inline-flex min-h-11 items-center gap-2 self-start border-b border-[#C89B59] font-sans text-sm font-medium text-[#111827] transition-colors hover:text-[#A8741F] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8741F] sm:mt-10">
                 {option.action}<ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </article>
@@ -469,7 +418,7 @@ export function PerspectiveSection() {
       <div className="max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           <div className="lg:col-span-7 lg:order-2 flex flex-col justify-center">
-            <p className="mb-4 font-sans text-sm font-semibold uppercase tracking-wider text-[#A8741F]">The founder</p>
+            <p className="mb-4 font-sans text-sm font-semibold uppercase tracking-wider text-[#A8741F]">The Founder</p>
             <h2 className="font-serif text-4xl sm:text-5xl lg:text-[52px] font-normal leading-[1.1] text-[#111827] mb-6">
               Dr. Tarun Rochwani
             </h2>
@@ -533,8 +482,7 @@ export function SiteFooter() {
                 Negotiation <span className="text-[#C89B59]">Architecture</span><sup className="text-[9px] font-normal">®</sup>
               </span>
             </Link>
-            <p className="mt-6 max-w-sm font-serif text-xl leading-snug text-white">Advancing the science and practice of negotiation.</p>
-            <p className="mt-4 max-w-sm font-sans text-sm leading-relaxed tracking-[0.06em] text-[#D8BE96]">{TAGLINE}</p>
+            <p className="mt-6 max-w-sm font-sans text-sm leading-relaxed tracking-[0.06em] text-[#D8BE96]">{FOOTER_TAGLINE}</p>
             <Link
               href="/contact"
               className="group mt-7 inline-flex min-h-12 items-center rounded-full border border-[#C89B59]/70 px-6 py-3 font-sans text-sm font-semibold text-white transition-colors hover:border-[#E2BD82] hover:bg-[#C89B59]/15 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C89B59]"
@@ -565,20 +513,21 @@ export function SiteFooter() {
                   <span className="min-w-0 break-words [overflow-wrap:anywhere]">{CONTACT_EMAIL}</span>
                 </a>
               </li>
-              <li className="flex items-center gap-2.5">
-                <MapPin className="h-4 w-4 shrink-0 text-[#C89B59]" aria-hidden="true" />
-                Mumbai, India
+              <li>
+                <address className="flex items-start gap-2.5 py-2 not-italic leading-relaxed">
+                  <MapPin className="mt-1 h-4 w-4 shrink-0 text-[#C89B59]" aria-hidden="true" />
+                  <span>
+                    <strong className="block font-semibold">{OFFICE_NAME}</strong>
+                    {OFFICE_ADDRESS_LINES.map(line => <span key={line} className="block text-slate-300">{line}</span>)}
+                  </span>
+                </address>
               </li>
             </ul>
-            <address className="mt-5 border-t border-white/15 pt-5 font-sans text-base not-italic leading-relaxed text-white">
-              <strong className="mb-2 block font-semibold text-white">{OFFICE_NAME}</strong>
-              {OFFICE_ADDRESS_LINES.map(line => <span key={line} className="block">{line}</span>)}
-            </address>
           </div>
         </div>
 
         <div className="flex flex-col gap-4 border-t border-white/20 py-6 font-sans text-sm leading-relaxed text-white lg:flex-row lg:items-center lg:justify-between lg:gap-10">
-          <span className="max-w-3xl">© {year} {OFFICE_NAME}. All rights reserved. Negotiation Architecture® is a registered trademark in India.</span>
+          <span className="max-w-3xl">{`© ${year} ${OFFICE_NAME}. All rights reserved. Negotiation Architecture® is a registered trademark in India.`}</span>
           <nav aria-label="Legal" className="flex shrink-0 flex-wrap items-center gap-x-6 gap-y-1">
             {FOOTER_LINKS.legal.map((link) => <Link key={link.href} href={link.href} className={footerLink}>{link.label}</Link>)}
           </nav>
@@ -599,7 +548,6 @@ export function NegotiationHome() {
       <main id="main">
         <h1 className="sr-only">{home[0].text}</h1>
         <BaseHeroBanner />
-        <PillarsBar />
         <WhatIsSection />
         <StructureTeaserSection />
         <ApplicationsSection />

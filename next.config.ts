@@ -7,6 +7,9 @@ const nextConfig: NextConfig = {
       { source: "/methodology", destination: "/negotiation-architecture", permanent: true },
       { source: "/research", destination: "/negotiation-architecture#science", permanent: true },
       { source: "/programs", destination: "/advisory-programmes", permanent: true },
+      // Insights is no longer a page; its three perspectives now live on About.
+      { source: "/insights", destination: "/about#perspectives", permanent: true },
+      { source: "/insights/:path*", destination: "/about#perspectives", permanent: true },
     ];
   },
   async headers() {

@@ -31,7 +31,7 @@ function Action({ href, children, secondary = false }: { href: string; children:
 
 const programmeDetails = [
   {
-    label: "Individual & executive support", title: "Executive Coaching & Advisory",
+    id: "executive-coaching-advisory", label: "01 · Individual & executive support", title: "Executive Coaching & Advisory",
     description: "Focused support to prepare for important conversations and strengthen personal capability.",
     photo: "/website pictures formal and informal/7e8a09bf-3dc9-4a13-a50d-6531d9f916e2 (1).JPG",
     alt: "Dr. Tarun Rochwani seated in an executive chair",
@@ -42,7 +42,7 @@ const programmeDetails = [
     ],
   },
   {
-    label: "Structured learning", title: "Negotiation Programmes",
+    id: "negotiation-programmes", label: "02 · Structured learning", title: "Negotiation Programmes",
     description: "Structured learning in strategic judgement, behavioural awareness and practical skill.",
     photo: "/images/gallery/present (1).jpg",
     alt: "Dr. Tarun Rochwani presenting Mastering Negotiations: Skills & Techniques",
@@ -52,7 +52,7 @@ const programmeDetails = [
     levels: ["Foundation", "Strategic", "Master"],
   },
   {
-    label: "Organisations", title: "Corporate & Team Development",
+    id: "corporate-team-development", label: "03 · Organisations", title: "Corporate & Team Development",
     description: "Strengthen negotiation capability across teams.",
     photo: "/images/gallery/dr-tarun-02.jpg",
     alt: "Dr. Tarun Rochwani speaking at the Middle East Procuretech Summit",
@@ -70,7 +70,7 @@ export function ProgramsContent({ embedded = false }: EmbedProps) {
       <p className={styles.lead}>From a single conversation to an entire team.</p>
     </section>
     <section id="learning-formats" aria-label="Programmes and advisory options" className={styles.container}>
-      <div className={styles.programmeCards}>{programmeDetails.map(program => <article key={program.title} className={styles.programmeCard}>
+      <div className={styles.programmeCards}>{programmeDetails.map(program => <article key={program.title} id={program.id} className={styles.programmeCard}>
         <div className={styles.programmeImage}>
           <Image src={program.photo} alt={program.alt} fill sizes="(max-width: 800px) calc(100vw - 48px), (max-width: 1360px) 46vw, 600px" className="editorial-photo" />
         </div>
@@ -81,20 +81,28 @@ export function ProgramsContent({ embedded = false }: EmbedProps) {
           <div className={styles.programmeOffers}>{program.offers.map(offer => <section key={offer.title}>
             <h3>{offer.title}</h3>
             <p>{offer.text}</p>
-            {program.levels && <ol className={styles.certificationLevels} aria-label="Certification levels">{program.levels.map((level, index) => <li key={level}><span>Level 0{index + 1}</span><strong>{level}</strong></li>)}</ol>}
+            {program.levels && <ol className={styles.certificationLevels} aria-label="Certification levels">{program.levels.map((level, index) => <li key={level}><span>{`Level 0${index + 1}`}</span><strong>{level}</strong></li>)}</ol>}
             <Action href={`/contact?interest=${encodeURIComponent(offer.title)}`} secondary>{offer.action} <ArrowRight size={15} aria-hidden="true" /></Action>
           </section>)}</div>
         </div>
       </article>)}</div>
     </section>
-    <section className={styles.initiative} aria-labelledby="initiative-heading">
+    <section id="she-negotiates" className={styles.initiative} aria-labelledby="initiative-heading">
       <div className={`${styles.container} ${styles.initiativeInner}`}>
-        <div>
-          <Eyebrow>Women&apos;s Negotiation Empowerment Initiative</Eyebrow>
+        <div className={styles.initiativeBody}>
+          <Eyebrow>
+            <svg className={styles.initiativeSymbol} viewBox="0 0 64 96" fill="none" aria-hidden="true">
+              <circle cx="32" cy="30" r="22" stroke="currentColor" strokeWidth="5" />
+              <path d="M32 52v38M18 74h28" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+            </svg>
+            Women&apos;s Negotiation Empowerment Initiative
+          </Eyebrow>
           <h2 id="initiative-heading">She Negotiates</h2>
           <p>Developing confidence, structured preparation and the ability to engage under pressure.</p>
         </div>
-        <Action href="/contact?interest=She%20Negotiates" secondary>Enquire about the initiative</Action>
+        <Link href="/contact?interest=She%20Negotiates" className={styles.initiativeButton}>
+          Enquire about the initiative <ArrowRight size={16} aria-hidden="true" />
+        </Link>
       </div>
     </section>
     <ClosingCta />

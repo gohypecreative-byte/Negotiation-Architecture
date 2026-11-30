@@ -3,9 +3,9 @@ import { LegalPage } from "@/components/legal-page";
 import { OFFICE_NAME } from "@/lib/contact";
 
 export const metadata: Metadata = {
-  title: "Terms of Service — Negotiation Architecture®",
+  title: "Terms of Service",
   alternates: { canonical: "/terms" },
-  openGraph: { title: "Terms of Service — Negotiation Architecture®", url: "/terms", description: "Terms for Negotiation Architecture® advisory, coaching, education and certification services." },
+  openGraph: { title: "Terms of Service | Negotiation Architecture®", url: "/terms", description: "Terms for Negotiation Architecture® advisory, coaching, education and certification services." },
   description: "Terms governing use of the Negotiation Architecture website and the provision of coaching, advisory and learning services.",
 };
 

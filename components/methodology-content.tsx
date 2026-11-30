@@ -34,7 +34,6 @@ const science = [
 export function MethodologyContent() {
   const [active, setActive] = useState(0);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
-  const stage = stages[active];
 
   // Arrow-key navigation between the stage tabs.
   function onTabKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
@@ -76,7 +75,7 @@ export function MethodologyContent() {
                     type="button"
                     role="tab"
                     aria-selected={selected}
-                    aria-controls="stage-panel"
+                    aria-controls={`stage-panel-${item.name.toLowerCase()}`}
                     tabIndex={selected ? 0 : -1}
                     onClick={() => setActive(index)}
                     onKeyDown={(event) => onTabKeyDown(event, index)}
@@ -93,37 +92,44 @@ export function MethodologyContent() {
               })}
             </div>
 
-            <div
-              id="stage-panel"
-              role="tabpanel"
-              tabIndex={0}
-              aria-labelledby={`tab-${stage.name.toLowerCase()}`}
-              className="rounded-2xl border border-[#E4DFD5] bg-white p-7 shadow-sm sm:p-10 lg:col-span-8"
-            >
-              <span className="block font-sans text-xs font-semibold uppercase tracking-[0.14em] text-[#A8741F]">{`Stage 0${active + 1} / 05`}</span>
-              <span className="mt-5 block font-serif text-2xl leading-snug tracking-tight text-[#111827] sm:text-[32px]">{stage.title}</span>
-              <span className="mt-4 block max-w-2xl font-sans text-base leading-relaxed text-slate-600 sm:text-lg">{stage.text}</span>
-              <span className="mt-6 block border-l-2 border-[#C89B59] pl-4 font-sans text-base font-medium text-[#111827]">{stage.result}</span>
+            {/* Every stage panel stays in the DOM (inactive ones hidden) so all five states are indexable. */}
+            <div className="lg:col-span-8">
+              {stages.map((item, index) => (
+                <div
+                  key={item.name}
+                  id={`stage-panel-${item.name.toLowerCase()}`}
+                  role="tabpanel"
+                  tabIndex={0}
+                  hidden={index !== active}
+                  aria-labelledby={`tab-${item.name.toLowerCase()}`}
+                  className="rounded-2xl border border-[#E4DFD5] bg-white p-7 shadow-sm sm:p-10"
+                >
+                  <span className="block font-sans text-xs font-semibold uppercase tracking-[0.14em] text-[#A8741F]">{`Stage 0${index + 1} / 05`}</span>
+                  <span className="mt-5 block font-serif text-2xl leading-snug tracking-tight text-[#111827] sm:text-[32px]">{item.title}</span>
+                  <span className="mt-4 block max-w-2xl font-sans text-base leading-relaxed text-slate-600 sm:text-lg">{item.text}</span>
+                  <span className="mt-6 block border-l-2 border-[#C89B59] pl-4 font-sans text-base font-medium text-[#111827]">{item.result}</span>
 
-              {stage.examin && (
-                <div className="mt-8 rounded-xl bg-[#F6F2EA] p-6 sm:p-7">
-                  <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                    <span className="font-serif text-2xl tracking-[0.08em] text-[#111827]">EXAMIN</span>
-                    <span className="font-sans text-sm font-medium text-[#A8741F]">Examine the deal before negotiating its terms.</span>
-                  </div>
-                  <span className="mt-3 block font-sans text-base leading-relaxed text-slate-600">
-                    Examine the deal for its economic potential and impact before negotiating its terms.
-                  </span>
-                  <ul className="mt-4 space-y-2">
-                    {examinComponents.map(([term, description]) => (
-                      <li key={term} className="flex gap-3 font-sans text-base text-[#283344]">
-                        <span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#C89B59]" />
-                        <span><b className="font-semibold text-[#111827]">{term}</b> {description}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  {item.examin && (
+                    <div className="mt-8 rounded-xl bg-[#F6F2EA] p-6 sm:p-7">
+                      <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                        <span className="font-serif text-2xl tracking-[0.08em] text-[#111827]">EXAMIN</span>
+                        <span className="font-sans text-sm font-medium text-[#A8741F]">Examine the deal before negotiating its terms.</span>
+                      </div>
+                      <span className="mt-3 block font-sans text-base leading-relaxed text-slate-600">
+                        Examine the deal for its economic potential and impact before negotiating its terms.
+                      </span>
+                      <ul className="mt-4 space-y-2">
+                        {examinComponents.map(([term, description]) => (
+                          <li key={term} className="flex gap-3 font-sans text-base text-[#283344]">
+                            <span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#C89B59]" />
+                            <span><b className="font-semibold text-[#111827]">{term}</b> {description}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
                 </div>
-              )}
+              ))}
             </div>
           </div>
         </div>

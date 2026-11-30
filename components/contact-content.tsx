@@ -6,7 +6,6 @@ import Link from "next/link";
 import { ArrowRight, Mail } from "lucide-react";
 import { useEnquiryForm } from "@/hooks/use-enquiry-form";
 import { CONTACT_EMAIL } from "@/lib/contact";
-import { ClosingCta } from "./closing-cta";
 
 const interests = ["Advisory", "Certification", "Diagnostic", "Coaching", "Team development", "She Negotiates", "Other"];
 
@@ -37,11 +36,8 @@ export function ContactContent() {
 
   return (
     <div className="bg-white text-[#111827]">
-      {/* On this page the "Your next conversation" band leads, and its button scrolls down to the form. */}
-      <ClosingCta href="#enquiry" atTop />
-
       {/* Contact heading + enquiry form, one section */}
-      <section className="border-t border-[#E4DFD5] bg-[#FBFAF7] py-16 sm:py-24">
+      <section className="bg-[#FBFAF7] pb-16 pt-32 sm:pb-24 sm:pt-40">
         <div className="mx-auto flex w-full flex-col items-center px-6 text-center sm:px-10" style={{ maxWidth: 760 }}>
           <span className="block font-sans text-sm font-semibold uppercase tracking-wider text-[#A8741F]">Contact</span>
           {/* Inner span opts out of the global h1 size so this matches the home page section headings. */}

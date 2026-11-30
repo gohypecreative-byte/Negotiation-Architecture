@@ -1,28 +1,22 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { SiteShell } from "@/components/site-shell";
 import { ClosingCta } from "@/components/closing-cta";
 import founderPortrait from "@/public/web-image/founder-page-portrait.jpg";
 
 export const metadata: Metadata = {
-  title: "The Founder — Negotiation Architecture",
-  description: "Meet Dr. Tarun Rochwani. More than 25 years of leadership across 26 countries, connecting negotiation research with practice.",
+  title: "The Founder",
+  description: "Dr. Tarun Rochwani. Bringing structure to complex negotiations. Keeping people at the centre.",
 };
 
 // Same layout tokens as the home page sections.
 const container = "mx-auto w-full max-w-[1400px] px-6 sm:px-10 lg:px-12";
 const eyebrow = "font-sans text-sm font-semibold uppercase tracking-wider text-[#A8741F]";
-const h2 = "font-serif text-4xl font-normal leading-[1.1] tracking-tight text-[#111827] sm:text-5xl";
 const body = "font-sans text-base leading-relaxed text-slate-600 sm:text-lg";
-const goldButton =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#C89B59] px-7 py-3.5 font-sans text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#A8741F] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8741F]";
-
 const stats = [
-  ["25+", "Years of leadership"],
-  ["26", "Countries"],
-  ["5", "Continents"],
+  ["25+", "years"],
+  ["26", "countries"],
+  ["5", "continents"],
 ];
 
 const story = [
@@ -80,7 +74,7 @@ export default function FounderPage() {
         <section className="relative overflow-hidden bg-[#F6F2EA] pb-20 pt-32 sm:pb-24 sm:pt-40">
           <div className={`${container} grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-16`}>
             <div className="lg:col-span-7">
-              <p className={eyebrow}>The founder</p>
+              <p className={eyebrow}>The Founder</p>
               <h1 className="mt-5 font-serif text-5xl font-normal leading-[1.04] tracking-tight text-[#111827] sm:text-6xl lg:text-[72px]">
                 Dr. Tarun Rochwani
               </h1>
@@ -97,18 +91,6 @@ export default function FounderPage() {
                   </div>
                 ))}
               </dl>
-
-              <div className="mt-10 flex flex-wrap items-center gap-6">
-                <Link href="/contact" className={goldButton}>
-                  Start a conversation <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-                <a
-                  href="#profile"
-                  className="inline-flex min-h-11 items-center gap-2 border-b border-[#C89B59] font-sans text-sm font-medium text-[#111827] transition-colors hover:text-[#A8741F]"
-                >
-                  Read the profile
-                </a>
-              </div>
             </div>
 
             <div className="flex justify-center lg:col-span-5 lg:justify-end">
@@ -130,35 +112,27 @@ export default function FounderPage() {
 
         {/* Profile */}
         <section id="profile" className="scroll-mt-24 bg-white py-20 sm:py-28">
-          <div className={`${container} grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16`}>
-            <div className="lg:col-span-4">
-              <div className="lg:sticky lg:top-32">
-                <p className={eyebrow}>Profile</p>
-                <h2 className={`${h2} mt-4`}>Experience, research and practice.</h2>
-              </div>
-            </div>
-            <div className="space-y-12 lg:col-span-8">
-              {story.map((item, index) => (
-                <article key={item.title} className="grid grid-cols-[auto_1fr] gap-6 border-t border-[#E4DFD5] pt-8 sm:gap-10">
-                  <span className="font-serif text-2xl text-[#C89B59] sm:text-3xl">{String(index + 1).padStart(2, "0")}</span>
-                  <div>
-                    <h3 className="font-serif text-2xl leading-snug text-[#111827] sm:text-[28px]">{item.title}</h3>
-                    {item.paragraphs.map((text, i) => (
-                      <p key={text} className={`${body} ${i === 0 ? "mt-4 text-[#283344]" : "mt-3"}`}>{text}</p>
-                    ))}
-                  </div>
-                </article>
-              ))}
-            </div>
+          <div className="mx-auto w-full max-w-[1120px] space-y-12 px-6 sm:px-10">
+            {story.map((item, index) => (
+              <article key={item.title} className="grid grid-cols-[auto_1fr] gap-6 border-t border-[#E4DFD5] pt-8 sm:gap-10">
+                <span aria-hidden="true" className="font-serif text-2xl text-[#C89B59] sm:text-3xl">{String(index + 1).padStart(2, "0")}</span>
+                <div>
+                  <h2 className="font-serif text-2xl leading-snug text-[#111827] sm:text-[28px]">{item.title}</h2>
+                  {item.paragraphs.map((text, i) => (
+                    <p key={text} className={`${body} ${i === 0 ? "mt-4 text-[#283344]" : "mt-3"}`}>{text}</p>
+                  ))}
+                </div>
+              </article>
+            ))}
           </div>
         </section>
 
         {/* Credentials */}
         <section className="bg-[#FBFAF7] py-20 sm:py-28">
           <div className="mx-auto w-full max-w-[1120px] px-6 sm:px-10">
-            <span className="block font-sans text-[26px] font-semibold leading-tight tracking-tight text-[#171717] sm:text-[30px]">
+            <h2 className="block font-sans text-[26px] font-semibold leading-tight tracking-tight text-[#171717] sm:text-[30px]">
               Academic &amp; Executive Education
-            </span>
+            </h2>
 
             <div className="mt-8 border-t border-[#D5CEC1]">
               {credentials.map((group) => {

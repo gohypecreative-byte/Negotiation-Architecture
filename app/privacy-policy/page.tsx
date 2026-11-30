@@ -4,9 +4,9 @@ import { LegalPage } from "@/components/legal-page";
 import { CONTACT_EMAIL, OFFICE_NAME } from "@/lib/contact";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy — Negotiation Architecture®",
+  title: "Privacy Policy",
   alternates: { canonical: "/privacy-policy" },
-  openGraph: { title: "Privacy Policy — Negotiation Architecture®", url: "/privacy-policy", description: "How NegoScience Leadership Consulting handles personal information, confidentiality and privacy rights." },
+  openGraph: { title: "Privacy Policy | Negotiation Architecture®", url: "/privacy-policy", description: "How NegoScience Leadership Consulting handles personal information, confidentiality and privacy rights." },
   description: "How Negotiation Architecture collects, uses, shares and protects personal data for enquiries, coaching, advisory and learning engagements.",
 };
 

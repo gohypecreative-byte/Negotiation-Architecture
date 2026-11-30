@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { MethodologyPage } from "@/components/site-pages";
 
 export const metadata: Metadata = {
-  title: "Negotiation Architecture",
+  title: "Methodology",
   description:
-    "Understand, Analyse, Design, Engage and Achieve. Explore the five connected stages, EXAMIN, four capability layers and the science behind Negotiation Architecture.",
+    "A deliberate process. Room for human judgement. Five connected stages. Structure without making negotiation mechanical.",
 };
 
 export default function Page() {

@@ -90,10 +90,9 @@ export function AboutProfile() {
       </section>
 
       {/* Perspectives on Negotiation */}
-      <section id="perspectives" className="bg-[#F6F2EA] py-20 sm:py-28">
+      <section id="perspectives" className="scroll-mt-24 bg-[#F6F2EA] py-20 sm:py-28">
         <div className={container}>
-          <span className={eyebrow}>Perspectives</span>
-          <h2 className={`${h2} mt-4`}>Perspectives on Negotiation</h2>
+          <h2 className={h2}>Perspectives on Negotiation</h2>
 
           <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
             {perspectives.map((item, index) => (
