@@ -43,12 +43,9 @@ export function SiteHeader({ hideDuringHero = false }: { hideDuringHero?: boolea
     const updateVisibility = () => {
       frame = 0;
       const bounds = hero.getBoundingClientRect();
-      // Show navigation at the start and end of the desktop scroll sequence.
-      // The mobile video has no pinned scroll runway, so reveal it after the hero.
-      const sequenceEnd = window.matchMedia("(min-width: 768px)").matches
-        ? window.innerHeight + 1
-        : 0;
-      setWithinHeroSequence(bounds.top < -24 && bounds.bottom > sequenceEnd);
+      // Show navigation at the very top, then hide it until the hero has
+      // scrolled away, so it never covers the full-bleed frames.
+      setWithinHeroSequence(bounds.top < -24 && bounds.bottom > 0);
     };
     const scheduleUpdate = () => {
       if (!frame) frame = requestAnimationFrame(updateVisibility);

@@ -652,11 +652,12 @@ html.lenis body {
   height: 100svh;
   overflow: hidden;
 }
-/* Frames sit below the fixed 5rem header and are never cropped, so the whole
-   picture (logo and captions reach the frame edges) is visible on every screen. */
+/* Frames fill the whole viewport (the header is hidden while the hero is on
+   screen). Wide screens crop a thin centred margin; the 16:9 frames keep their
+   logo and captions inside it. Narrower screens show the uncropped frame. */
 .sequence-visual {
   position: absolute;
-  inset: 5rem 0 0;
+  inset: 0;
 }
 .sequence-visual img, .sequence-visual canvas {
   position: absolute;
@@ -665,6 +666,11 @@ html.lenis body {
   height: 100%;
   object-fit: contain;
   object-position: center;
+}
+/* Up to 2:1 the crop stays within the frames' empty margins; the 30% focus
+   matches their larger bottom margin, keeping the final logo intact. */
+@media (min-aspect-ratio: 16 / 10) and (max-aspect-ratio: 2 / 1) {
+  .sequence-visual img, .sequence-visual canvas { object-fit: cover; object-position: 50% 30%; }
 }
 /* Shared editorial hierarchy, overriding the previous per-section type scales. */
 h1,
