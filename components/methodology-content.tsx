@@ -201,7 +201,7 @@ export function MethodologyContent() {
         <div className={`${container} grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16`}>
           <div className="lg:col-span-6">
             <span className={eyebrow}>Research &amp; thinking</span>
-            <h2 className={`${h2} mt-4`}>Grounded in inquiry. Made useful in practice.</h2>
+            <h2 className={`${h2} mt-4`}>Research-informed. Shaped and refined by decades of real-world practice.</h2>
             <span className={`${lead} mt-6`}>
               Negotiation Architecture draws on doctoral research, established scholarship and professional experience.
             </span>
@@ -219,7 +219,7 @@ export function MethodologyContent() {
               Doctoral research examined negotiation outcomes in UAE supply chain relationships and facilities management. It explores trust, information sharing and conflict resolution.
             </span>
             <span className="mt-6 block border-t border-[#E4DFD5] pt-5 font-sans text-sm text-slate-500">
-              Doctoral study, Clermont Business School.
+              Doctoral research, Clermont Business School.
             </span>
           </aside>
         </div>

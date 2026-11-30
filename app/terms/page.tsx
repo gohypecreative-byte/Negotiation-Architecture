@@ -10,7 +10,8 @@ export const metadata: Metadata = {
 };
 
 export default function TermsPage() {
-  return <LegalPage title="Terms of Service" introduction="These terms govern your use of this website and, together with any proposal or engagement agreement, the coaching, advisory and learning services we provide.">
+  // Version bumped for the Section 17 certification-level rename to Strategic.
+  return <LegalPage title="Terms of Service" version="2026-11-30" updated="30 November 2026" introduction="These terms govern your use of this website and, together with any proposal or engagement agreement, the coaching, advisory and learning services we provide.">
     <section>
       <h2>1. About these terms</h2>
       <p>This website and the Negotiation Architecture® services are provided by {OFFICE_NAME} (“we”, “us”, “our”). By using this website or booking our services, you (“you”, “client”) agree to these terms. If you are booking on behalf of an organisation, you confirm that you are authorised to accept these terms for it.</p>
@@ -118,7 +119,7 @@ export default function TermsPage() {
     </section>
     <section>
       <h2>17. Certification and credentials</h2>
-      <p>Where offered, Foundation, Practitioner and Master certification levels are subject to the specific programme rules supplied before enrolment. Those rules must state assessment and pass criteria, credential validity, re-sit and appeal procedures, permitted use of credential marks, and fair grounds and procedures for suspension or revocation. Payment or attendance alone does not guarantee certification.</p>
+      <p>Where offered, Foundation, Strategic and Master certification levels are subject to the specific programme rules supplied before enrolment. Those rules must state assessment and pass criteria, credential validity, re-sit and appeal procedures, permitted use of credential marks, and fair grounds and procedures for suspension or revocation. Payment or attendance alone does not guarantee certification.</p>
       <p>Any proposed suspension or revocation will be explained, with a reasonable opportunity to respond and access the applicable appeal procedure. A credential does not grant a licence to teach, certify others or commercially use our intellectual property.</p>
       <p>Founder qualifications are distinct from programme accreditation. References to Harvard, Stanford, INSEAD, Indian Institute of Technology Madras (IIT Madras Pravartak) or other institutions do not imply their accreditation, endorsement or sponsorship of our programmes.</p>
     </section>

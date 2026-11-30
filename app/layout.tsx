@@ -8,7 +8,7 @@ const OG_IMAGE = { url: `${SITE_URL}/assets/images/og-negotiation-architecture.j
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "Home | Negotiation Architecture®", template: "%s | Negotiation Architecture®" },
+  title: { default: "Dr. Tarun Rochwani | Negotiation Architecture & Advisory", template: "%s | Negotiation Architecture®" },
   description:
     "Negotiation Architecture is a system for leading high-stakes conversations, navigating complexity, engineering optimal outcomes and shaping superior commercial agreements.",
   authors: [{ name: "Dr. Tarun Rochwani" }],
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: `${SITE_URL}/`,
-    title: "Home | Negotiation Architecture®",
+    title: "Dr. Tarun Rochwani | Negotiation Architecture & Advisory",
     description: "Negotiation is more than a conversation. It is a system. Design the outcome before you enter the room.",
     images: [OG_IMAGE],
     siteName: "Negotiation Architecture®",
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Home | Negotiation Architecture®",
+    title: "Dr. Tarun Rochwani | Negotiation Architecture & Advisory",
     description: "Negotiation is more than a conversation. It is a system. Design the outcome before you enter the room.",
     images: [OG_IMAGE],
   },

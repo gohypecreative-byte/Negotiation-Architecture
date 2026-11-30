@@ -3,14 +3,14 @@
 import { source, stages } from "@/lib/negotiation-content";
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
-import { CONTACT_EMAIL, OFFICE_NAME, OFFICE_ADDRESS_LINES } from "@/lib/contact";
+import { CONTACT_EMAIL, OFFICE_NAME } from "@/lib/contact";
 import founderPortraitPhoto from "../public/web-image/founder-portrait.jpeg";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BaseHeroBanner } from "./base-hero-banner";
 import { ClosingCta } from "./closing-cta";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, Mail, MapPin, Menu, X } from "lucide-react";
+import { ArrowRight, Mail, Menu, X } from "lucide-react";
 
 // =========================================================================
 // SECTION 1: HEADER & NAVIGATION
@@ -28,7 +28,7 @@ const NAV_LINKS = [
 ] as const;
 
 const TAGLINE = "Structure. Precision. Influence by Design.";
-const FOOTER_TAGLINE = "Structure · Precision · Influence by Design";
+const FOOTER_TAGLINE = TAGLINE;
 
 export function SiteHeader({ hideDuringHero = false }: { hideDuringHero?: boolean }) {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -290,7 +290,7 @@ export function WhatIsSection() {
             <p className="text-base leading-relaxed sm:text-lg">{home[6].text}</p>
             <p className="mt-5 text-base leading-relaxed sm:text-lg">{home[7].text}</p>
             <Link href="/founder" className="mt-7 inline-flex min-h-11 items-center gap-2 font-sans text-sm font-semibold text-[#A8741F] transition-colors hover:text-[#8F6218] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8741F]">
-              Meet the founder <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              Meet The Founder <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
         </div>
@@ -402,7 +402,7 @@ export function ResearchSection() {
     <section aria-labelledby="research-heading" className="bg-white py-16 sm:py-24">
       <div className="mx-auto max-w-[1400px] px-6 sm:px-10 lg:px-12">
         <p className="mb-5 font-sans text-sm font-semibold uppercase tracking-wider text-[#A8741F]">Research &amp; thinking</p>
-        <h2 id="research-heading" className="max-w-4xl text-balance font-serif text-4xl font-normal leading-[1.1] tracking-tight text-[#111827] sm:text-5xl lg:text-[56px]">Grounded in inquiry. Made useful in practice.</h2>
+        <h2 id="research-heading" className="max-w-4xl text-balance font-serif text-4xl font-normal leading-[1.1] tracking-tight text-[#111827] sm:text-5xl lg:text-[56px]">Research-informed. Shaped and refined by decades of real-world practice.</h2>
         <p className="mt-6 max-w-3xl font-sans text-base leading-relaxed text-slate-600 sm:text-xl">Negotiation Architecture draws on doctoral research, established scholarship and professional experience.</p>
         <Link href="/negotiation-architecture#research" className="mt-5 inline-flex min-h-11 items-center gap-2 border-b border-[#C89B59] font-sans text-sm font-medium text-[#111827] transition-colors hover:text-[#A8741F] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8741F]">
           Explore the research <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -427,7 +427,7 @@ export function PerspectiveSection() {
               <p>More than 25 years of leading and steering multidisciplinary teams across 26 countries, spanning procurement, supply chain, construction, real estate and facilities management.</p>
             </div>
             <div>
-              <TextLink href="/founder">About the founder</TextLink>
+              <TextLink href="/founder">About The Founder</TextLink>
             </div>
           </div>
 
@@ -513,15 +513,6 @@ export function SiteFooter() {
                   <span className="min-w-0 break-words [overflow-wrap:anywhere]">{CONTACT_EMAIL}</span>
                 </a>
               </li>
-              <li>
-                <address className="flex items-start gap-2.5 py-2 not-italic leading-relaxed">
-                  <MapPin className="mt-1 h-4 w-4 shrink-0 text-[#C89B59]" aria-hidden="true" />
-                  <span>
-                    <strong className="block font-semibold">{OFFICE_NAME}</strong>
-                    {OFFICE_ADDRESS_LINES.map(line => <span key={line} className="block text-slate-300">{line}</span>)}
-                  </span>
-                </address>
-              </li>
             </ul>
           </div>
         </div>
@@ -546,7 +537,14 @@ export function NegotiationHome() {
     <div className="min-h-screen bg-[#080E1B] text-[#111827]">
       <SiteHeader hideDuringHero />
       <main id="main">
-        <h1 className="sr-only">{home[0].text}</h1>
+        {/* The hero copy is drawn into the video frames; this mirrors it for screen readers and search. */}
+        <div className="sr-only">
+          <p>{TAGLINE}</p>
+          <h1>{home[0].text}</h1>
+          <p>{home[1].text}</p>
+          <p>{home[2].text}</p>
+          <p>{home[3].text}</p>
+        </div>
         <BaseHeroBanner />
         <WhatIsSection />
         <StructureTeaserSection />

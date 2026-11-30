@@ -57,7 +57,7 @@ export function AboutProfile() {
               href="/founder"
               className="mt-8 inline-flex min-h-11 w-fit items-center gap-2 border-b border-[#C89B59] font-sans text-sm font-medium text-[#111827] transition-colors hover:text-[#A8741F] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8741F]"
             >
-              Meet the founder <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              Meet The Founder <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
 

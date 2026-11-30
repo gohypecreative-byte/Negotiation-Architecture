@@ -8,14 +8,14 @@ export const POLICIES_UPDATED = "26 November 2026";
 
 export const POLICIES_VERSION = "2026-11-26";
 
-export function LegalPage({ title, introduction, children }: { title: string; introduction: string; children: ReactNode }) {
+export function LegalPage({ title, introduction, version = POLICIES_VERSION, updated = POLICIES_UPDATED, children }: { title: string; introduction: string; version?: string; updated?: string; children: ReactNode }) {
   return <SiteShell>
     <header className={styles.hero}>
       <div className={styles.inner}>
         <p className={styles.eyebrow}>Legal &amp; policies</p>
         <h1>{title}</h1>
         <p className={styles.intro}>{introduction}</p>
-        <p className={styles.updated}>Version {POLICIES_VERSION} · Last updated: {POLICIES_UPDATED}</p>
+        <p className={styles.updated}>Version {version} · Last updated: {updated}</p>
       </div>
     </header>
     <article className={styles.body}>
