@@ -3,14 +3,14 @@
 import { source, stages } from "@/lib/negotiation-content";
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
-import { CONTACT_EMAIL, OFFICE_NAME } from "@/lib/contact";
+import { CONTACT_EMAIL, OFFICE_ADDRESS_LINES, OFFICE_NAME } from "@/lib/contact";
 import founderPortraitPhoto from "../public/web-image/founder-portrait.jpeg";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BaseHeroBanner } from "./base-hero-banner";
 import { ClosingCta } from "./closing-cta";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, Mail, Menu, X } from "lucide-react";
+import { ArrowRight, Mail, MapPin, Menu, X } from "lucide-react";
 
 // =========================================================================
 // SECTION 1: HEADER & NAVIGATION
@@ -509,6 +509,13 @@ export function SiteFooter() {
                   <Mail className="h-4 w-4 shrink-0 text-[#C89B59]" aria-hidden="true" />
                   <span className="min-w-0 break-words [overflow-wrap:anywhere]">{CONTACT_EMAIL}</span>
                 </a>
+              </li>
+              <li className="flex gap-2.5 pt-2">
+                <MapPin className="mt-1 h-4 w-4 shrink-0 text-[#C89B59]" aria-hidden="true" />
+                <address className="not-italic leading-relaxed">
+                  {OFFICE_NAME}
+                  {OFFICE_ADDRESS_LINES.map((line) => <span key={line}><br />{line}</span>)}
+                </address>
               </li>
             </ul>
           </div>
