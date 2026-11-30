@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ArrowRight, Mail } from "lucide-react";
 import { useEnquiryForm } from "@/hooks/use-enquiry-form";
 import { CONTACT_EMAIL } from "@/lib/contact";
+import { ClosingCta } from "./closing-cta";
 
 const interests = ["Advisory", "Certification", "Diagnostic", "Coaching", "Team development", "She Negotiates", "Other"];
 
@@ -36,35 +37,28 @@ export function ContactContent() {
 
   return (
     <div className="bg-white text-[#111827]">
-      {/* Heading band */}
-      <section className="relative overflow-hidden bg-[#F6F2EA] pb-12 pt-28 sm:pb-16 sm:pt-32">
-        {/* Soft gold glow, matching the warm tone of the home page bands. */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_70%_at_50%_0%,rgba(200,155,89,0.16),transparent_70%)]"
-        />
-        <div className="relative mx-auto flex w-full flex-col items-center px-6 text-center sm:px-10" style={{ maxWidth: 840 }}>
+      {/* On this page the "Your next conversation" band leads, and its button scrolls down to the form. */}
+      <ClosingCta href="#enquiry" atTop />
+
+      {/* Contact heading + enquiry form, one section */}
+      <section className="border-t border-[#E4DFD5] bg-[#FBFAF7] py-16 sm:py-24">
+        <div className="mx-auto flex w-full flex-col items-center px-6 text-center sm:px-10" style={{ maxWidth: 760 }}>
           <span className="block font-sans text-sm font-semibold uppercase tracking-wider text-[#A8741F]">Contact</span>
           {/* Inner span opts out of the global h1 size so this matches the home page section headings. */}
           <h1 className="mt-4">
-            <span className="block font-serif text-4xl font-normal leading-[1.1] tracking-tight text-[#111827] sm:text-5xl lg:text-[56px]">
+            <span className="block font-serif text-4xl font-normal leading-[1.1] tracking-tight text-[#111827] sm:text-5xl">
               Start a conversation
             </span>
           </h1>
           <a
             href={`mailto:${CONTACT_EMAIL}`}
-            className="mt-6 inline-flex items-center gap-3 rounded-full border border-[#D9D2C5] bg-white px-6 py-3 font-sans text-base text-[#111827] shadow-sm transition-colors hover:border-[#C89B59] hover:text-[#A8741F] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8741F] sm:text-lg"
+            className="mt-4 inline-flex items-center gap-2.5 font-sans text-lg text-slate-600 transition-colors hover:text-[#A8741F] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8741F]"
           >
             <Mail className="h-5 w-5 text-[#A8741F]" aria-hidden="true" />
             {CONTACT_EMAIL}
           </a>
-        </div>
-      </section>
 
-      {/* Enquiry form */}
-      <section className="py-12 sm:py-16">
-        <div className="mx-auto w-full px-6 sm:px-10" style={{ maxWidth: 840 }}>
-          <form id="enquiry" onSubmit={submitEnquiry} className="grid grid-cols-1 gap-x-6 gap-y-6 sm:grid-cols-2">
+          <form id="enquiry" onSubmit={submitEnquiry} className="mt-10 grid w-full scroll-mt-32 grid-cols-1 gap-y-6 text-left">
             <div hidden aria-hidden="true">
               <label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
             </div>
@@ -89,12 +83,12 @@ export function ContactContent() {
               </select>
             </label>
 
-            <label htmlFor="enquiry-message" className={`${label} sm:col-span-2`}>
+            <label htmlFor="enquiry-message" className={`${label}`}>
               How can we help?
               <textarea id="enquiry-message" name="message" rows={5} required maxLength={4000} className={`${field} min-h-36 resize-y`} />
             </label>
 
-            <div className="flex flex-col-reverse gap-5 border-t border-[#E4DFD5] pt-6 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col-reverse gap-5 border-t border-[#E4DFD5] pt-6 sm:flex-row sm:items-center sm:justify-between">
             <span className="block font-sans text-sm leading-relaxed text-slate-600">
               Your enquiry will be treated confidentially. See our{" "}
               <Link href="/privacy-policy" className="text-[#111827] underline decoration-[#C89B59] underline-offset-4 hover:text-[#A8741F]">
@@ -113,10 +107,11 @@ export function ContactContent() {
             </button>
             </div>
 
-            <span role="status" className="block font-sans text-sm text-[#283344] sm:col-span-2" hidden={!status}>{status}</span>
+            <span role="status" className="block font-sans text-sm text-[#283344]" hidden={!status}>{status}</span>
           </form>
         </div>
       </section>
+
     </div>
   );
 }
