@@ -2,7 +2,8 @@
 
 import { SiteShell } from "./site-shell";
 import { AboutProfile } from "./about-profile";
-import { MethodologyContent, ProgramsContent, InsightsContent, ContactContent } from "./editorial-pages";
+import { ProgramsContent, ContactContent } from "./editorial-pages";
+import { MethodologyContent } from "./methodology-content";
 
 export function AboutPage() {
   return <SiteShell><AboutProfile /></SiteShell>;
@@ -12,9 +13,6 @@ export function MethodologyPage() {
 }
 export function ProgramsPage() {
   return <SiteShell><ProgramsContent /></SiteShell>;
-}
-export function InsightsPage() {
-  return <SiteShell><InsightsContent /></SiteShell>;
 }
 export function ContactPage() {
   return <SiteShell><ContactContent /></SiteShell>;

@@ -7,12 +7,6 @@ export const programmeOffers = [5, 7, 9].map(index => ({
   title: source.programs[index].text,
   description: source.programs[index + 1].text,
 }));
-export const insightTopics = ["Strategy", "Behaviour", "Long-term value", "Preparation", "Commercial judgement", "Collaboration"];
-export const insightPreviews = insightTopics.map((category, index) => ({
-  category,
-  title: source.insights[2 + index * 2].text,
-  description: source.insights[3 + index * 2].text,
-}));
 export const scienceThemes = [22, 24, 26].map((index, position) => ({
   category: ["Economics", "Behaviour", "Relationships"][position],
   title: source.architecture[index].text,

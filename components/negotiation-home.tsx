@@ -1,16 +1,14 @@
 "use client";
 
-import { source, stages, examinComponents, closingCta } from "@/lib/negotiation-content";
+import { source, stages } from "@/lib/negotiation-content";
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { CONTACT_EMAIL, OFFICE_NAME, OFFICE_ADDRESS_LINES } from "@/lib/contact";
-import boardroomPortraitPhoto from "../public/web-image/image.png";
-import founderPortraitPhoto from "../public/web-image/8253e3b9-d903-499a-8011-4716bd34e5b7.jpg";
-import keynotePhoto from "../public/images/gallery/dr-tarun-02.jpg";
-import masterclassPhoto from "../public/images/gallery/present (1).jpg";
+import founderPortraitPhoto from "../public/web-image/founder-portrait.jpeg";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BaseHeroBanner } from "./base-hero-banner";
+import { ClosingCta } from "./closing-cta";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, BookOpen, Mail, MapPin, Menu, Users, Wrench, X } from "lucide-react";
 
@@ -326,32 +324,30 @@ export function PillarsBar() {
 
 export function WhatIsSection() {
   return (
-    <section id="why" className="w-full bg-white py-20 sm:py-28">
-      <div className="max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          <div className="lg:col-span-6">
-            <p className="mb-4 font-sans text-sm font-semibold uppercase tracking-wider text-[#A8741F]">Why Negotiation Architecture</p>
-            <SectionIntro title={home[4].text} lede={home[5].text} />
-            <p className="mt-5 font-sans text-base sm:text-lg leading-relaxed text-slate-600">{home[6].text}</p>
-            <p className="mt-5 font-sans text-base sm:text-lg leading-relaxed text-slate-600">{home[7].text}</p>
-            <div className="mt-7"><TextLink href="/negotiation-architecture#science">Explore the science behind negotiation</TextLink></div>
+    <section id="why" aria-labelledby="why-heading" className="w-full bg-white py-16 sm:py-24">
+      <div className="mx-auto max-w-[1400px] px-6 sm:px-10 lg:px-12">
+        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-2 lg:gap-16 xl:gap-20">
+          <div className="min-w-0">
+            <p className="mb-5 font-sans text-sm font-semibold uppercase tracking-wider text-[#A8741F]">Why Negotiation Architecture</p>
+            <h2 id="why-heading" className="font-serif text-4xl font-normal leading-[1.1] tracking-tight text-[#111827] sm:text-5xl">
+              {home[4].text}
+            </h2>
+            <p className="mt-8 border-l-2 border-[#C89B59] pl-5 font-sans text-base leading-relaxed text-balance text-[#111827] sm:mt-10 sm:pl-6 sm:text-lg">
+              {home[5].text}
+            </p>
           </div>
 
-          <div className="lg:col-span-6">
-            <div className="relative mx-auto w-full max-w-[440px] aspect-[956/1280] rounded-2xl overflow-hidden bg-[#080E1B]">
-              <Image
-                src={boardroomPortraitPhoto}
-                alt="Dr. Tarun Rochwani standing in a boardroom overlooking the city"
-                fill
-                sizes="(max-width: 640px) calc(100vw - 48px), 440px"
-                className="object-contain object-center"
-              />
-            </div>
+          <div className="min-w-0 font-sans text-slate-600 lg:pt-10">
+            <p className="text-base leading-relaxed sm:text-lg">{home[6].text}</p>
+            <p className="mt-5 text-base leading-relaxed sm:text-lg">{home[7].text}</p>
+            <Link href="/founder" className="mt-7 inline-flex min-h-11 items-center gap-2 font-sans text-sm font-semibold text-[#A8741F] transition-colors hover:text-[#8F6218] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8741F]">
+              Meet the founder <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </div>
         </div>
-        <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3 sm:mt-16">
           {[[8, "Rigour"], [10, "Intention"], [12, "Durable value"]].map(([index, label]) => (
-            <article key={label} className="rounded-2xl border border-slate-200 bg-white p-7 sm:p-8">
+            <article key={label} className="min-w-0 rounded-2xl border border-slate-200 bg-white p-7 sm:p-8">
               <p className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-[#A8741F]">{label}</p>
               <h3 className="mt-5 font-serif text-2xl text-[#111827]">{home[index as number].text}</h3>
               <p className="mt-3 font-sans text-sm sm:text-base leading-relaxed text-slate-600">{home[(index as number) + 1].text}</p>
@@ -363,102 +359,105 @@ export function WhatIsSection() {
   );
 }
 
-/** The five connected stages, in the site's original process-section design. */
+/** A concise introduction to the full five-stage methodology. */
 export function StructureTeaserSection() {
-  const [active, setActive] = useState(0);
-  const stage = stages[active];
   return (
-    <section id="framework" className="w-full scroll-mt-20 border-t border-slate-200 bg-white py-16 sm:py-28">
-      <div className="max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-12">
-        <div className="flex flex-col gap-5 sm:gap-8 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <p className="mb-4 font-sans text-sm font-semibold uppercase tracking-wider text-[#A8741F]">The system</p>
-            <SectionIntro title={home[14].text} lede={home[15].text} />
-          </div>
-          <div className="shrink-0"><TextLink href="/negotiation-architecture">Explore the full architecture</TextLink></div>
-        </div>
+    <section id="framework" aria-labelledby="framework-heading" className="w-full scroll-mt-20 bg-[#080E1B] py-14 text-white sm:py-16 lg:py-20">
+      <div className="mx-auto max-w-[1400px] px-6 sm:px-10 lg:px-12">
+        <p className="mb-4 font-sans text-sm font-semibold uppercase tracking-wider text-[#C89B59]">The proprietary methodology</p>
+        <h2 id="framework-heading" className="max-w-4xl text-balance font-serif text-4xl font-normal leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[56px]">
+          {home[14].text}
+        </h2>
+        <ol aria-label="The five stages of negotiation" className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-3 font-sans text-lg text-slate-300 sm:mt-7 sm:gap-x-4 sm:text-2xl">
+          {stages.map((stage, index) => (
+            <li key={stage.name} className="inline-flex items-center gap-3 sm:gap-4">
+              {index > 0 && <ArrowRight className="h-4 w-4 shrink-0 text-[#C89B59]" aria-hidden="true" />}
+              <span>{stage.name}</span>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-3 max-w-3xl font-sans text-base leading-relaxed text-slate-300 sm:text-lg">{home[15].text}</p>
+        <Link href="/negotiation-architecture" className="mt-7 inline-flex min-h-12 items-center justify-center gap-3 rounded-full border border-[#C89B59]/70 px-7 py-3.5 font-sans text-sm font-medium text-white transition-colors hover:border-[#C89B59] hover:bg-[#C89B59]/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C89B59] sm:mt-8">
+          Explore the full methodology
+          <ArrowRight className="h-4 w-4 text-[#C89B59]" aria-hidden="true" />
+        </Link>
+      </div>
+    </section>
+  );
+}
 
-        <div className="mt-8 grid items-stretch gap-5 sm:mt-14 sm:gap-8 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-10">
-          <ol aria-label="Choose a stage" className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-1 lg:grid-cols-1">
-            {stages.map((item, index) => (
-              <li key={item.name}>
-                <button
-                  type="button"
-                  onClick={() => setActive(index)}
-                  aria-pressed={active === index}
-                  aria-controls="home-stage-panel"
-                  className={`flex w-full cursor-pointer items-center gap-4 border-l-2 px-4 py-5 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A8741F] ${active === index ? "border-[#C89B59] text-[#111827]" : "border-transparent text-slate-500 hover:text-[#111827]"}`}
-                >
-                  <span className="font-sans text-xs tabular-nums text-[#A8741F]">{`0${index + 1}`}</span>
-                  <span className="font-sans text-lg font-medium sm:text-xl">{item.name}</span>
-                  {item.examin && <span className="ml-auto rounded-full border border-[#C89B59]/60 px-2.5 py-0.5 font-sans text-[10px] font-semibold tracking-[0.1em] text-[#A8741F]">EXAMIN</span>}
-                </button>
-              </li>
-            ))}
-          </ol>
-          <div id="home-stage-panel" aria-live="polite" className="flex min-w-0 flex-col justify-center border-t border-slate-200 pt-5 sm:pt-8 lg:border-t-0 lg:border-l lg:py-6 lg:pl-12">
-            <p className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-[#A8741F]">{`Stage 0${active + 1} / 05`}</p>
-            <h3 className="mt-4 max-w-2xl font-serif text-2xl leading-tight text-[#111827] sm:text-3xl">{stage.title}</h3>
-            <p className="mt-4 max-w-2xl font-sans text-base leading-relaxed text-slate-600">{stage.text}</p>
-            <p className="mt-5 font-sans text-sm leading-relaxed text-[#A8741F]">{stage.result}</p>
-            <div hidden={!stage.examin} className="mt-7 border-t border-slate-200 pt-6">
-              <p className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-[#A8741F]">EXAMIN · Examine the deal before negotiating its terms</p>
-              <p className="mt-3 font-sans text-base leading-relaxed text-slate-600">{source.architecture[7].text}</p>
-              <ul className="mt-5 grid gap-5 sm:grid-cols-3">
-                {examinComponents.map(([term, text]) => (
-                  <li key={term} className="font-sans text-sm leading-relaxed"><strong className="block text-[#111827]">{term}</strong><span className="text-slate-600">{text}</span></li>
-                ))}
-              </ul>
-            </div>
+const APPLICATION_CONTEXTS = [
+  { title: "Leadership & teams", text: "Navigate competing priorities. Influence decisions. Build alignment." },
+  { title: "Business & professional life", text: "Prepare for agreements, partnerships, stakeholder conversations and difficult discussions." },
+  { title: "Everyday relationships", text: "Express interests. Manage disagreement. Find constructive ways forward." },
+];
+
+export function ApplicationsSection() {
+  return (
+    <section id="applications" aria-labelledby="applications-heading" className="w-full scroll-mt-20 bg-[#F8F9FA] py-16 sm:py-24">
+      <div className="mx-auto max-w-[1400px] px-6 sm:px-10 lg:px-12">
+        <div className="grid items-end gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-16">
+          <div>
+            <p className="mb-5 font-sans text-sm font-semibold uppercase tracking-wider text-[#A8741F]">Where it applies</p>
+            <h2 id="applications-heading" className="max-w-3xl text-balance font-serif text-4xl font-normal leading-[1.1] tracking-tight text-[#111827] sm:text-5xl lg:text-[56px]">One discipline. Many human contexts.</h2>
+            <p className="mt-6 font-sans text-base leading-relaxed text-slate-600 sm:text-xl">The principles travel across roles, industries and relationships.</p>
           </div>
+          <p className="max-w-sm font-sans text-base leading-relaxed text-slate-600 sm:text-lg">Negotiation shapes commercial deals. It also shapes leadership, collaboration and change.</p>
+        </div>
+        <div className="mt-10 grid gap-6 md:grid-cols-3 sm:mt-14">
+          {APPLICATION_CONTEXTS.map(context => (
+            <article key={context.title} className="min-w-0 rounded-2xl border border-slate-200 bg-white p-7 sm:p-8">
+              <span aria-hidden="true" className="mb-7 block h-0.5 w-8 bg-[#A8741F]" />
+              <h3 className="font-serif text-2xl font-medium leading-tight text-[#111827] sm:text-[28px]">{context.title}</h3>
+              <p className="mt-4 font-sans text-base leading-relaxed text-slate-600">{context.text}</p>
+            </article>
+          ))}
         </div>
       </div>
     </section>
   );
 }
 
-const ENGAGE_OFFERS = [
-  { tag: "Individual", title: "Executive Coaching & Advisory", text: "Focused support to prepare for important conversations and strengthen personal capability.", link: "Explore advisory", photo: "/website pictures formal and informal/7e8a09bf-3dc9-4a13-a50d-6531d9f916e2 (1).JPG", alt: "Dr. Tarun Rochwani seated in an executive chair" },
-  { tag: "Learning pathway", title: "Negotiation Programmes", text: "Structured learning in strategic judgement, behavioural awareness and practical skill.", link: "Explore programmes", photo: masterclassPhoto, alt: "Dr. Tarun Rochwani presenting Mastering Negotiations: Skills & Techniques" },
-  { tag: "Organisations", title: "Corporate & Team Development", text: "Workshops and tailored learning that strengthen how teams prepare, communicate and decide.", link: "Explore team learning", photo: keynotePhoto, alt: "Dr. Tarun Rochwani speaking at the Middle East Procuretech Summit" },
+const ENGAGEMENT_OPTIONS = [
+  { label: "Individual", title: "Executive Coaching & Advisory", text: "Focused support to prepare for important conversations and strengthen personal capability.", action: "Explore coaching" },
+  { label: "Learning pathway", title: "Negotiation Programmes", text: "Structured learning in strategic judgement, behavioural awareness and practical skill.", action: "Explore programmes" },
+  { label: "Organisations", title: "Corporate & Team Development", text: "Workshops and tailored learning that strengthen how teams prepare, communicate and decide.", action: "Explore team learning" },
 ];
 
-export function AdvisoryIntroSection() {
+export function EngagementSection() {
   return (
-    <section className="w-full bg-[#FFFFFF] py-20 sm:py-24">
-      <div className="max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-12 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16">
-        <div>
-          <p className="mb-4 font-sans text-sm font-semibold uppercase tracking-wider text-[#A8741F]">Ways to engage</p>
-          <h2 className="font-serif text-4xl sm:text-5xl lg:text-[52px] font-normal leading-tight text-[#111827]">
-            {home[17].text}
-          </h2>
-        </div>
-        <div className="lg:pt-10">
-          <p className="font-sans text-slate-600 text-base sm:text-[17px] leading-relaxed mb-8">{home[18].text}</p>
-          <Link
-            href="/advisory-programmes"
-            className="bg-[#C89B59] hover:bg-[#D9AB64] px-7 py-3.5 rounded-full transition-all inline-flex items-center gap-2 group shadow-sm text-white font-sans font-medium text-sm tracking-normal"
-          >
-            <span>Explore advisory &amp; programmes</span>
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </Link>
+    <section aria-labelledby="engagement-heading" className="bg-[#F6F2EA] py-16 sm:py-24">
+      <div className="mx-auto max-w-[1400px] px-6 sm:px-10 lg:px-12">
+        <p className="mb-5 font-sans text-sm font-semibold uppercase tracking-wider text-[#A8741F]">Ways to engage</p>
+        <h2 id="engagement-heading" className="max-w-4xl text-balance font-serif text-4xl font-normal leading-[1.1] tracking-tight text-[#111827] sm:text-5xl lg:text-[56px]">Learn the system. Apply it to what matters.</h2>
+        <p className="mt-6 font-sans text-base leading-relaxed text-slate-600 sm:text-xl">From a single conversation to an entire team.</p>
+        <div className="mt-10 grid gap-6 md:grid-cols-3 sm:mt-14">
+          {ENGAGEMENT_OPTIONS.map(option => (
+            <article key={option.title} className="flex min-w-0 flex-col rounded-2xl border border-[#E4DFD5] bg-white p-7 sm:p-8">
+              <p className="font-sans text-sm font-semibold uppercase tracking-wider text-[#A8741F]">{option.label}</p>
+              <h3 className="mt-7 font-serif text-2xl font-medium leading-tight text-[#111827] sm:text-[28px]">{option.title}</h3>
+              <p className="mt-4 grow font-sans text-base leading-relaxed text-slate-600">{option.text}</p>
+              <Link href="/advisory-programmes#learning-formats" className="mt-8 inline-flex min-h-11 items-center gap-2 self-start border-b border-[#C89B59] font-sans text-sm font-medium text-[#111827] transition-colors hover:text-[#A8741F] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8741F] sm:mt-10">
+                {option.action}<ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </article>
+          ))}
         </div>
       </div>
-      <div className="max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-12 mt-14 grid grid-cols-1 md:grid-cols-3 gap-8">
-        {ENGAGE_OFFERS.map((offer) => (
-          <article key={offer.title} className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-colors hover:border-[#C89B59]/60">
-            {/* Restore the original engagement photographs without replacing approved copy. */}
-            <div className="relative w-full aspect-[4/3] bg-slate-100">
-              <Image src={offer.photo} alt={offer.alt} fill sizes="(max-width: 767px) calc(100vw - 48px), (max-width: 1400px) 33vw, 420px" className="editorial-photo object-cover object-center" />
-            </div>
-            <div className="flex grow flex-col p-7">
-            <p className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-[#A8741F]">{offer.tag}</p>
-            <h3 className="mt-5 font-serif text-2xl text-[#111827]">{offer.title}</h3>
-            <p className="mt-3 mb-6 grow font-sans text-sm sm:text-base leading-relaxed text-slate-600">{offer.text}</p>
-            <TextLink href="/advisory-programmes">{offer.link}</TextLink>
-            </div>
-          </article>
-        ))}
+    </section>
+  );
+}
+
+export function ResearchSection() {
+  return (
+    <section aria-labelledby="research-heading" className="bg-white py-16 sm:py-24">
+      <div className="mx-auto max-w-[1400px] px-6 sm:px-10 lg:px-12">
+        <p className="mb-5 font-sans text-sm font-semibold uppercase tracking-wider text-[#A8741F]">Research &amp; thinking</p>
+        <h2 id="research-heading" className="max-w-4xl text-balance font-serif text-4xl font-normal leading-[1.1] tracking-tight text-[#111827] sm:text-5xl lg:text-[56px]">Grounded in inquiry. Made useful in practice.</h2>
+        <p className="mt-6 max-w-3xl font-sans text-base leading-relaxed text-slate-600 sm:text-xl">Negotiation Architecture draws on doctoral research, established scholarship and professional experience.</p>
+        <Link href="/negotiation-architecture#research" className="mt-5 inline-flex min-h-11 items-center gap-2 border-b border-[#C89B59] font-sans text-sm font-medium text-[#111827] transition-colors hover:text-[#A8741F] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8741F]">
+          Explore the research <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </Link>
       </div>
     </section>
   );
@@ -468,34 +467,33 @@ export function PerspectiveSection() {
   return (
     <section id="founder" className="w-full bg-[#F6F2EA] text-[#111827] py-20 sm:py-24 relative overflow-hidden">
       <div className="max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          <div className="lg:col-span-7 flex flex-col justify-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <div className="lg:col-span-7 lg:order-2 flex flex-col justify-center">
             <p className="mb-4 font-sans text-sm font-semibold uppercase tracking-wider text-[#A8741F]">The founder</p>
             <h2 className="font-serif text-4xl sm:text-5xl lg:text-[52px] font-normal leading-[1.1] text-[#111827] mb-6">
-              {home[20].text}
+              Dr. Tarun Rochwani
             </h2>
             <div className="space-y-4 mb-7 font-sans text-slate-600 text-base sm:text-lg leading-relaxed">
               <p>Bringing structure to complex negotiations. Keeping people at the centre.</p>
-              <p>{home[21].text}</p>
-              <p>{home[22].text}</p>
-              <p>Indian Institute of Technology Madras (IIT Madras Pravartak)<br />Agentic AI &amp; Autonomous Systems</p>
+              <p>More than 25 years of leading and steering multidisciplinary teams across 26 countries, spanning procurement, supply chain, construction, real estate and facilities management.</p>
             </div>
             <div>
               <TextLink href="/founder">About the founder</TextLink>
             </div>
           </div>
 
-          <div className="lg:col-span-5 flex justify-center lg:justify-end">
-            <div className="relative w-full max-w-[420px] aspect-[4/5] sm:aspect-[3/4] rounded-2xl overflow-hidden border border-[#E4DFD5] shadow-xl">
+          <div className="lg:col-span-5 lg:order-1 flex justify-center lg:justify-start">
+            <div
+              className="relative w-full max-w-95 rounded-md overflow-hidden border border-[#E4DFD5] bg-[#ECE7DE]"
+              style={{ aspectRatio: "976 / 1600" }}
+            >
               <Image
                 src={founderPortraitPhoto}
-                alt="Dr. Tarun Rochwani standing in a suit in front of a painting"
+                alt="Dr. Tarun Rochwani standing in a dark suit in a bright architectural hall"
                 fill
-                sizes="(max-width: 480px) calc(100vw - 48px), 420px"
-                className="editorial-photo object-cover"
-                style={{ objectPosition: "50% 35%" }}
+                sizes="(max-width: 480px) calc(100vw - 48px), 380px"
+                className="object-contain"
               />
-              <div className="absolute inset-0 ring-1 ring-inset ring-black/5 rounded-2xl pointer-events-none" />
             </div>
           </div>
         </div>
@@ -509,7 +507,7 @@ export function PerspectiveSection() {
 // =========================================================================
 
 const FOOTER_LINKS = {
-  explore: [...NAV_LINKS.filter((link) => link.group === "explore"), { label: "Insights", href: "/insights" }],
+  explore: NAV_LINKS.filter((link) => link.group === "explore"),
   engage: NAV_LINKS.filter((link) => link.group === "engage"),
   legal: [
     { label: "Privacy Policy", href: "/privacy-policy" },
@@ -604,23 +602,11 @@ export function NegotiationHome() {
         <PillarsBar />
         <WhatIsSection />
         <StructureTeaserSection />
-        <AdvisoryIntroSection />
+        <ApplicationsSection />
+        <EngagementSection />
+        <ResearchSection />
         <PerspectiveSection />
-        <section aria-labelledby="home-closing-heading" className="relative overflow-hidden border-t border-[#080E1B]/10 bg-white py-16 text-[#080E1B] sm:py-24">
-          <div className="relative mx-auto grid max-w-[1400px] items-center gap-10 px-6 sm:px-10 lg:grid-cols-[1.2fr_1fr] lg:gap-20 lg:px-12">
-            <div>
-              <p className="mb-6 font-sans text-xs font-semibold uppercase tracking-[0.18em] text-[#A8741F]">Your next conversation</p>
-              <h2 id="home-closing-heading" className="font-serif text-4xl font-normal leading-[1.12] tracking-tight sm:text-5xl lg:text-[56px]">
-                Prepare with intention.<br />
-                <span className="text-[#A8741F]">Engage with clarity.</span>
-              </h2>
-            </div>
-            <div className="border-t border-[#080E1B]/20 pt-8 lg:border-t-0 lg:border-l lg:py-2 lg:pl-12">
-              <p className="max-w-lg font-sans text-base leading-relaxed text-[#283344] sm:text-lg">{closingCta.text}</p>
-              <Link href={closingCta.href} className="mt-7 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#C89B59] px-8 py-3.5 font-sans text-sm font-semibold text-white transition-colors hover:bg-[#D9AB64] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8741F] sm:w-auto">{closingCta.action}</Link>
-            </div>
-          </div>
-        </section>
+        <ClosingCta />
       </main>
       <SiteFooter />
     </div>

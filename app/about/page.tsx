@@ -4,7 +4,7 @@ import { AboutPage } from "@/components/site-pages";
 export const metadata: Metadata = {
   title: "About — Negotiation Architecture",
   description:
-    "A negotiation science, professional education and executive advisory platform dedicated to advancing how individuals and organisations negotiate, influence decisions, resolve conflicts and create economic value.",
+    "A structured approach to better negotiation outcomes, bringing preparation, strategic thinking and behavioural awareness into one connected approach.",
 };
 
 export default function Page() {

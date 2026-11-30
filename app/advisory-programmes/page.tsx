@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { ProgramsPage } from "@/components/site-pages";
 
 export const metadata: Metadata = {
-  title: "Programmes & Advisory —Negotiation Architecture",
+  title: "Programmes & Advisory — Negotiation Architecture",
   description:
-    "Apply negotiation thinking to what matters. Executive Coaching & Advisory, Negotiation Programmes and Corporate & Team Development.",
+    "Learn the system. Apply it to what matters. Explore executive advisory, coaching, negotiation certification, team development and She Negotiates.",
 };
 
 export default function Page() {
