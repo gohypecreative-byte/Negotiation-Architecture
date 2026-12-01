@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import aboutPortrait from "../public/web-image/image.png";
+import aboutPortrait from "../public/web-image/negotiation-architecture-about.png";
 import { ClosingCta } from "./closing-cta";
 
 // Content verbatim from Negotiation_Architecture_Masters_Updated_Website.html#about.

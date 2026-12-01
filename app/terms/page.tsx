@@ -1,17 +1,15 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/legal-page";
+import { breadcrumbJsonLd, jsonLdScript, pageMetadata } from "@/lib/seo";
 import { OFFICE_NAME } from "@/lib/contact";
 
-export const metadata: Metadata = {
-  title: "Terms of Service",
-  alternates: { canonical: "/terms" },
-  openGraph: { title: "Terms of Service | Negotiation Architecture®", url: "/terms", description: "Terms for Negotiation Architecture® advisory, coaching, education and certification services." },
-  description: "Terms governing use of the Negotiation Architecture website and the provision of coaching, advisory and learning services.",
-};
+export const metadata: Metadata = pageMetadata("terms");
 
 export default function TermsPage() {
   // Version bumped for the Section 17 certification-level rename to Strategic.
-  return <LegalPage title="Terms of Service" version="2026-11-30" updated="30 November 2026" introduction="These terms govern your use of this website and, together with any proposal or engagement agreement, the coaching, advisory and learning services we provide.">
+  return <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(breadcrumbJsonLd("terms"))} />
+    <LegalPage title="Terms of Service" version="2026-11-30" updated="30 November 2026" introduction="These terms govern your use of this website and, together with any proposal or engagement agreement, the coaching, advisory and learning services we provide.">
     <section>
       <h2>1. About these terms</h2>
       <p>This website and the Negotiation Architecture® services are provided by {OFFICE_NAME} (“we”, “us”, “our”). By using this website or booking our services, you (“you”, “client”) agree to these terms. If you are booking on behalf of an organisation, you confirm that you are authorised to accept these terms for it.</p>
@@ -137,5 +135,6 @@ export default function TermsPage() {
       <p>These terms and the applicable engagement agreement form the agreement for the services; a signed engagement agreement takes precedence in a conflict. Mandatory rights and remedies remain unaffected. If a provision is unenforceable, the remaining provisions continue to apply. A delay in enforcing a right does not waive it.</p>
       <p>Neither party may assign the engagement without the other’s written consent, except as permitted by mandatory law. Formal notices must be sent in writing to the business contact below or the notice address stated in the engagement agreement; clients should keep their contact details current.</p>
     </section>
-  </LegalPage>;
+  </LegalPage>
+  </>;
 }

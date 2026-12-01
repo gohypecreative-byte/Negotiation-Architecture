@@ -1,17 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage } from "@/components/legal-page";
+import { breadcrumbJsonLd, jsonLdScript, pageMetadata } from "@/lib/seo";
 import { CONTACT_EMAIL, OFFICE_NAME } from "@/lib/contact";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy",
-  alternates: { canonical: "/privacy-policy" },
-  openGraph: { title: "Privacy Policy | Negotiation Architecture®", url: "/privacy-policy", description: "How NegoScience Leadership Consulting handles personal information, confidentiality and privacy rights." },
-  description: "How Negotiation Architecture collects, uses, shares and protects personal data for enquiries, coaching, advisory and learning engagements.",
-};
+export const metadata: Metadata = pageMetadata("privacy");
 
 export default function PrivacyPolicyPage() {
-  return <LegalPage title="Privacy Policy" introduction="This policy explains what personal data we collect when you use this website or work with us, how we use and protect it, and the rights you have.">
+  return <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(breadcrumbJsonLd("privacy"))} />
+    <LegalPage title="Privacy Policy" introduction="This policy explains what personal data we collect when you use this website or work with us, how we use and protect it, and the rights you have.">
     <section>
       <h2>1. Who we are</h2>
       <p>Negotiation Architecture® is operated by {OFFICE_NAME} (“we”, “us”, “our”). We are responsible for the personal data described in this policy. Applicable requirements include India’s Digital Personal Data Protection Act, 2023 and Rules, 2025 as their provisions come into force, and the Information Technology Act, 2000 and applicable rules. EU GDPR, UK GDPR, UAE and other mandatory data protection laws apply only where the relevant processing falls within their scope.</p>
@@ -112,5 +110,6 @@ export default function PrivacyPolicyPage() {
       <p>We protect personal, corporate and commercially sensitive information shared with us, including confidential deal information. Access is limited to people who need it for the agreed purpose. Disclosure may occur with your authorisation, where legally required, or where permitted by law to address a serious risk of harm.</p>
       <p>We obtain appropriate authorisation before publishing client names, testimonials, identifiable case studies or recordings. Further confidentiality terms appear in our <Link href="/terms">Terms of Service</Link>.</p>
     </section>
-  </LegalPage>;
+  </LegalPage>
+  </>;
 }

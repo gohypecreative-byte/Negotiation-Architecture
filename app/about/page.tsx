@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { AboutPage } from "@/components/site-pages";
+import { breadcrumbJsonLd, jsonLdScript, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "About",
-  description:
-    "A structured approach to better negotiation outcomes, bringing preparation, strategic thinking and behavioural awareness into one connected approach.",
-};
+export const metadata: Metadata = pageMetadata("about");
 
 export default function Page() {
-  return <AboutPage />;
+  return <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(breadcrumbJsonLd("about"))} />
+    <AboutPage />
+  </>;
 }

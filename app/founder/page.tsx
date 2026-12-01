@@ -2,12 +2,33 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { SiteShell } from "@/components/site-shell";
 import { ClosingCta } from "@/components/closing-cta";
-import founderPortrait from "@/public/web-image/founder-page-portrait.jpg";
+import founderPortrait from "@/public/web-image/dr-tarun-rochwani-founder.jpg";
+import { LANGUAGE, LINKEDIN_URL, PAGES, SITE_URL, absoluteUrl, breadcrumbJsonLd, jsonLdScript, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "The Founder",
-  description:
-    "Dr. Tarun Rochwani, Founder of Negotiation Architecture®. From commercial negotiations to Negotiation Architecture®.",
+export const metadata: Metadata = pageMetadata("founder");
+
+const profileJsonLd = {
+  "@graph": [
+    {
+      "@type": "ProfilePage",
+      "@id": `${absoluteUrl("/founder")}#profilepage`,
+      url: absoluteUrl("/founder"),
+      name: PAGES.founder.title,
+      description: PAGES.founder.description,
+      inLanguage: LANGUAGE,
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+      mainEntity: {
+        "@type": "Person",
+        "@id": `${SITE_URL}/#person`,
+        name: "Dr. Tarun Rochwani",
+        jobTitle: "Executive Negotiation Coach",
+        image: `${SITE_URL}/web-image/dr-tarun-rochwani-founder.jpg`,
+        sameAs: [LINKEDIN_URL],
+      },
+      breadcrumb: { "@id": `${absoluteUrl("/founder")}#breadcrumb` },
+    },
+    breadcrumbJsonLd("founder"),
+  ],
 };
 
 // Layout follows the approved founder.html preview.
@@ -25,6 +46,7 @@ const stats = [
 export default function FounderPage() {
   return (
     <SiteShell>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(profileJsonLd)} />
       <div className="bg-[#FBFAF7] text-[#1D1D1F]">
         <section aria-labelledby="founder-name" className="pb-16 pt-28 sm:pb-24 sm:pt-36">
           <div className={container}>
@@ -77,10 +99,10 @@ export default function FounderPage() {
 
                 <div className="mt-7 space-y-[22px] sm:mt-10">
                   <p className={paragraph}>
-                    I had first recognized the necessity of that rigor six years earlier, during the 2008 global financial
+                    I had first recognised the necessity of that rigour six years earlier, during the 2008 global financial
                     crisis. When conventional market assumptions collapsed, surface-level bargaining was no longer viable. I
                     had to examine far more closely what each party was fundamentally trying to protect, where genuine
-                    flexibility existed, and the true consequences of failing to reach an accord. That period crystallized a
+                    flexibility existed, and the true consequences of failing to reach an accord. That period crystallised a
                     question that would define my subsequent career and doctoral research: How do stakeholders with competing
                     interests move from discord to collaboration under intense pressure?
                   </p>
@@ -89,7 +111,7 @@ export default function FounderPage() {
                     construction, real estate, procurement, and global supply chains. Leading multidisciplinary teams and
                     negotiating across diverse cultural landscapes revealed how differently counterparts can interpret the
                     exact same proposal. A contractual safeguard that gives one party confidence can signal distrust to
-                    another. Recognizing that divergence early fundamentally alters how you frame a proposition—and expands
+                    another. Recognising that divergence early fundamentally alters how you frame a proposition—and expands
                     what both sides are willing to consider.
                   </p>
                 </div>
@@ -98,25 +120,25 @@ export default function FounderPage() {
                 <div className="mt-3.5 space-y-[22px]">
                   <p className={paragraph}>
                     My formal study of leadership and strategic negotiation began at Harvard University and continued through
-                    executive programs at Stanford University and INSEAD. I later earned my Doctorate in Business
+                    executive programmes at Stanford University and INSEAD. I later earned my Doctorate in Business
                     Administration (DBA) from Clermont Business School in France, concentrating on the mechanics of shifting
                     negotiation outcomes from discord to collaboration. My doctoral research investigated how emotional
                     intelligence, strategic information sharing, and structured conflict resolution govern that transition
-                    within the supply chain functions of real estate development and facilities management organizations in
+                    within the supply chain functions of real estate development and facilities management organisations in
                     the UAE. It provided an empirical framework to dissect a challenge I had navigated in high-stakes practice
                     for decades.
                   </p>
                   <p className={paragraph}>
-                    More recently, my advanced specialization in Agentic Artificial Intelligence and Applications through IIT
+                    More recently, my advanced specialisation in Agentic Artificial Intelligence and Applications through IIT
                     Madras Pravartak has extended this work into technology-augmented decision-making. Today, I am developing
                     AI-driven models that enable negotiators to stress-test assumptions, rehearse high-friction scenarios, and
-                    evaluate strategic pathways before executing decisions that ultimately rely on human judgment.
+                    evaluate strategic pathways before executing decisions that ultimately rely on human judgement.
                   </p>
                 </div>
 
                 <h3 className={subheading}>Why I Founded Negotiation Architecture®</h3>
                 <p className={`mt-3.5 ${paragraph}`}>
-                  I founded Negotiation Architecture® to empower not only executive teams and organizations across
+                  I founded Negotiation Architecture® to empower not only executive teams and organisations across
                   industries, but also individuals—whether working professionals or those navigating personal and
                   non-corporate arenas—to deliberately design their approach before entering any high-stakes conversation.
                   True leverage is built in preparation: uncovering what each counterpart genuinely needs, pressure-testing

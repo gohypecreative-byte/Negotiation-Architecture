@@ -203,7 +203,10 @@ export function MethodologyContent() {
             <span className={eyebrow}>Research &amp; thinking</span>
             <h2 className={`${h2} mt-4`}>Research-informed. Shaped and refined by decades of real-world practice.</h2>
             <span className={`${lead} mt-6`}>
-              Negotiation Architecture draws on doctoral research, established scholarship and professional experience.
+              Negotiation Architecture® draws upon doctoral research completed at Clermont Business School, France, examining how
+              emotional intelligence, information sharing and conflict resolution influence negotiation outcomes, particularly the
+              transition from discord to collaboration within the supply chain function of real estate development and facilities
+              management organisations in the United Arab Emirates.
             </span>
             <span className="mt-5 block font-sans text-base leading-relaxed text-slate-600 sm:text-lg">
               Themes include the psychology of concessions, the sources of leverage and the challenge of aligning multiple interests.
@@ -216,7 +219,7 @@ export function MethodologyContent() {
               What helps people move from disagreement towards collaboration?
             </span>
             <span className="mt-4 block font-sans text-base leading-relaxed text-slate-600">
-              Doctoral research examined negotiation outcomes in UAE supply chain relationships and facilities management. It explores trust, information sharing and conflict resolution.
+              Doctoral research examined negotiation outcomes within the supply chain function of real estate development and facilities management organisations in the UAE. It explores emotional intelligence, information sharing and conflict resolution.
             </span>
             <span className="mt-6 block border-t border-[#E4DFD5] pt-5 font-sans text-sm text-slate-500">
               Doctoral research, Clermont Business School.

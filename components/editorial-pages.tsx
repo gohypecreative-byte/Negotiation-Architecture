@@ -33,7 +33,7 @@ const programmeDetails = [
   {
     id: "executive-coaching-advisory", label: "01 · Individual & executive support", title: "Executive Coaching & Advisory",
     description: "Focused support to prepare for important conversations and strengthen personal capability.",
-    photo: "/website pictures formal and informal/7e8a09bf-3dc9-4a13-a50d-6531d9f916e2 (1).JPG",
+    photo: "/website pictures formal and informal/executive-negotiation-advisory.jpg",
     alt: "Dr. Tarun Rochwani seated in an executive chair",
     offers: [
       { title: "Executive Advisory", text: "Structured support for complex commercial and leadership negotiations.", action: "Enquire about advisory" },
@@ -44,7 +44,7 @@ const programmeDetails = [
   {
     id: "negotiation-programmes", label: "02 · Structured learning", title: "Negotiation Programmes",
     description: "Structured learning in strategic judgement, behavioural awareness and practical skill.",
-    photo: "/images/gallery/present (1).jpg",
+    photo: "/images/gallery/negotiation-programmes-certification.jpg",
     alt: "Dr. Tarun Rochwani presenting Mastering Negotiations: Skills & Techniques",
     offers: [
       { title: "Negotiation Architecture® Certification", text: "Three levels within the certification pathway.", action: "Enquire about certification" },
@@ -54,7 +54,7 @@ const programmeDetails = [
   {
     id: "corporate-team-development", label: "03 · Organisations", title: "Corporate & Team Development",
     description: "Strengthen negotiation capability across teams.",
-    photo: "/images/gallery/dr-tarun-02.jpg",
+    photo: "/images/gallery/corporate-negotiation-training.jpg",
     alt: "Dr. Tarun Rochwani speaking at the Middle East Procuretech Summit",
     offers: [
       { title: "Workshops & tailored learning", text: "Workshops and tailored learning that strengthen how teams prepare, communicate and decide.", action: "Discuss team development" },

@@ -4,7 +4,7 @@ import { source, stages } from "@/lib/negotiation-content";
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { CONTACT_EMAIL, OFFICE_NAME } from "@/lib/contact";
-import founderPortraitPhoto from "../public/web-image/founder-portrait.jpeg";
+import founderPortraitPhoto from "../public/web-image/executive-negotiation-coach.jpeg";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BaseHeroBanner } from "./base-hero-banner";
