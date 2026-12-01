@@ -108,14 +108,27 @@
 .programmeClosing .programmeClosingCopy { max-width: 650px; margin: 28px auto 0; color: #cbd5e1; font-size: clamp(16px, 1.6vw, 20px); line-height: 1.65; text-wrap: balance; }
 .programmeClosing .button { margin-top: 36px; min-height: 48px; padding: 15px 30px; }
 /* She Negotiates — approved palette: ivory #F1EDE5, charcoal #171717, bronze #624719, text #34312C. */
-.initiative { background: #F1EDE5; padding-block: clamp(56px, 6vw, 88px); scroll-margin-top: 96px; }
-.initiativeInner { display: flex; align-items: center; justify-content: space-between; gap: 48px; }
-.initiative .eyebrow { display: flex; align-items: center; gap: 10px; color: #624719; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; margin-bottom: 14px; }
-.initiativeSymbol { width: 14px; height: auto; flex-shrink: 0; }
-.initiative h2 { color: #171717; font-size: clamp(32px, 3.4vw, 44px); }
-.initiative p:not(.eyebrow) { max-width: 600px; margin-top: 12px; color: #34312C; font-size: 17px; line-height: 1.6; }
-.initiativeButton { display: inline-flex; flex-shrink: 0; align-items: center; gap: 10px; padding: 14px 26px; line-height: 1.2; border-radius: 999px; background: #171717; color: #F1EDE5; font-size: 14px; font-weight: 600; text-decoration: none; transition: background 180ms ease; }
-.initiativeButton:hover { background: #624719; }
+.initiative {
+  position: relative; overflow: hidden; scroll-margin-top: 96px;
+  padding-block: clamp(56px, 6vw, 80px);
+  background:
+    radial-gradient(ellipse 60% 90% at 8% 50%, rgba(122, 36, 92, 0.07), transparent 70%),
+    radial-gradient(ellipse 50% 80% at 100% 100%, rgba(184, 146, 74, 0.12), transparent 70%),
+    #F4EFE7;
+  border-block: 1px solid rgba(184, 146, 74, 0.28);
+}
+.initiativeInner { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: clamp(40px, 6vw, 96px); }
+.initiativeLogo { width: min(560px, 100%); margin: 0; line-height: 0; }
+.initiativeLogo img { display: block; width: 100%; height: auto; }
+.initiativeBody { position: relative; padding-left: clamp(32px, 4vw, 56px); max-width: 480px; }
+.initiativeBody::before { content: ""; position: absolute; left: 0; top: 4px; bottom: 4px; width: 1px; background: linear-gradient(to bottom, transparent, #B8924A 20%, #B8924A 80%, transparent); }
+.initiativeKicker { margin: 0 0 12px; color: #8A6A2E; font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
+.initiativeText { margin: 0 0 28px; color: #3A2633; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.55; }
+.initiativeButton { display: inline-flex; align-items: center; gap: 10px; padding: 14px 26px; line-height: 1.2; border-radius: 999px; background: linear-gradient(135deg, #D9B872 0%, #B8924A 55%, #A07A35 100%); color: #3A0E2C; font-size: 14px; font-weight: 700; text-decoration: none; box-shadow: 0 6px 18px -8px rgba(160, 122, 53, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.35); transition: background 180ms ease, transform 180ms ease, box-shadow 180ms ease; }
+.initiativeButton svg { transition: transform 180ms ease; }
+.initiativeButton:hover { background: #4A1238; color: #F3DFA8; transform: translateY(-1px); box-shadow: 0 10px 24px -10px rgba(74, 18, 56, 0.6); }
+.initiativeButton:hover svg { transform: translateX(3px); }
+.initiativeButton:focus-visible { outline: 2px solid #4A1238; outline-offset: 3px; }
 @media (max-width: 800px) {
   .programmeCards { gap: 40px; padding-bottom: 48px; }
   .programmeCard { grid-template-columns: minmax(0, 1fr); gap: 28px; }
@@ -123,7 +136,9 @@
   .programmeCard + .programmeCard { padding-top: 40px; }
   .programmeCard:nth-child(even) .programmeImage, .programmeCard:nth-child(even) .programmeBody { grid-column: auto; grid-row: auto; }
   .programmeBody { padding: 0; }
-  .initiativeInner { flex-direction: column; align-items: flex-start; gap: 28px; }
+  .initiativeInner { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .initiativeBody { padding-left: 0; padding-top: 28px; }
+  .initiativeBody::before { top: 0; bottom: auto; left: 0; width: 64px; height: 1px; background: #B8924A; }
 }
 .details summary { color: var(--ink); cursor: pointer; font-size: 15px; font-weight: 500; padding-block: 12px; }
 .details summary::marker { color: #a8741f; }

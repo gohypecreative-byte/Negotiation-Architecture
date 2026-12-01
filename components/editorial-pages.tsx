@@ -89,20 +89,22 @@ export function ProgramsContent({ embedded = false }: EmbedProps) {
     </section>
     <section id="she-negotiates" className={styles.initiative} aria-labelledby="initiative-heading">
       <div className={`${styles.container} ${styles.initiativeInner}`}>
+        <h2 id="initiative-heading" className={styles.initiativeLogo}>
+          <Image
+            src="/images/brand/she-negotiates-logo.png"
+            alt="She Negotiates — Women's Negotiation Empowerment Initiative"
+            width={2007}
+            height={783}
+            sizes="(max-width: 800px) calc(100vw - 48px), 520px"
+          />
+        </h2>
         <div className={styles.initiativeBody}>
-          <Eyebrow>
-            <svg className={styles.initiativeSymbol} viewBox="0 0 64 96" fill="none" aria-hidden="true">
-              <circle cx="32" cy="30" r="22" stroke="currentColor" strokeWidth="5" />
-              <path d="M32 52v38M18 74h28" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
-            </svg>
-            Women&apos;s Negotiation Empowerment Initiative
-          </Eyebrow>
-          <h2 id="initiative-heading">She Negotiates</h2>
-          <p>Developing confidence, structured preparation and the ability to engage under pressure.</p>
+          <p className={styles.initiativeKicker}>A complimentary initiative</p>
+          <p className={styles.initiativeText}>Developing confidence, structured preparation and the ability to engage under pressure.</p>
+          <Link href="/contact?interest=She%20Negotiates" className={styles.initiativeButton}>
+            Enquire about the initiative <ArrowRight size={16} aria-hidden="true" />
+          </Link>
         </div>
-        <Link href="/contact?interest=She%20Negotiates" className={styles.initiativeButton}>
-          Enquire about the initiative <ArrowRight size={16} aria-hidden="true" />
-        </Link>
       </div>
     </section>
     <ClosingCta />

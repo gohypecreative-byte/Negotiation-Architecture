@@ -6,188 +6,156 @@ import founderPortrait from "@/public/web-image/founder-page-portrait.jpg";
 
 export const metadata: Metadata = {
   title: "The Founder",
-  description: "Dr. Tarun Rochwani. Bringing structure to complex negotiations. Keeping people at the centre.",
+  description:
+    "Dr. Tarun Rochwani, Founder of Negotiation Architecture®. From commercial negotiations to Negotiation Architecture®.",
 };
 
-// Same layout tokens as the home page sections.
-const container = "mx-auto w-full max-w-[1400px] px-6 sm:px-10 lg:px-12";
-const eyebrow = "font-sans text-sm font-semibold uppercase tracking-wider text-[#A8741F]";
-const body = "font-sans text-base leading-relaxed text-slate-600 sm:text-lg";
+// Layout follows the approved founder.html preview.
+const container = "mx-auto w-full max-w-[1120px] px-6 sm:px-10";
+const paragraph = "font-sans text-[17px] leading-[1.6] tracking-[-0.011em] text-[#424245] sm:text-[19px] sm:leading-[1.65]";
+const subheading =
+  "mt-12 border-t border-[#E4DFD5] pt-[26px] font-sans text-[22px] font-semibold leading-[1.15] tracking-[-0.022em] text-[#1D1D1F] sm:text-[28px]";
+
 const stats = [
   ["25+", "years"],
   ["26", "countries"],
   ["5", "continents"],
 ];
 
-const story = [
-  {
-    title: "Leadership shaped by complex operating environments",
-    paragraphs: [
-      "More than 25 years of leading and steering multidisciplinary teams across 26 countries, spanning procurement, supply chain, construction, real estate and facilities management.",
-      "Direct oversight of multi-million dollar USD portfolios.",
-    ],
-  },
-  {
-    title: "Research that connects negotiation theory with practice",
-    paragraphs: [
-      "His completed Doctorate in Business Administration (DBA) at Clermont Business School, France, examined negotiation outcomes in the supply chain function of a facilities management company in the United Arab Emirates, exploring the transition from discord to collaboration.",
-    ],
-  },
-  {
-    title: "The work",
-    paragraphs: [
-      "Through Negotiation Architecture®, he brings strategic preparation, behavioural awareness and structured negotiation into executive advisory, coaching and professional education.",
-    ],
-  },
-];
-
-const credentials = [
-  {
-    label: "Academic Qualifications",
-    items: [
-      { name: "Clermont Business School", details: ["Doctorate in Business Administration"] },
-      { name: "Manchester Business School", details: ["Masters in Business Administration"] },
-      { name: "NICMAR University", details: ["(National Institute of Construction Management and Research)", "Construction Management"] },
-    ],
-  },
-  {
-    label: "Executive Education",
-    items: [
-      { name: "Harvard University", details: [] },
-      { name: "Stanford University", details: [] },
-      { name: "INSEAD", details: [] },
-    ],
-  },
-  {
-    label: "Professional Development",
-    items: [
-      { name: "Indian Institute of Technology Madras (Pravartak)", details: ["Artificial Intelligence and Applications"] },
-    ],
-  },
-];
-
 export default function FounderPage() {
   return (
     <SiteShell>
-      <div className="bg-white text-[#111827]">
-        {/* Hero */}
-        <section className="relative overflow-hidden bg-[#F6F2EA] pb-20 pt-32 sm:pb-24 sm:pt-40">
-          <div className={`${container} grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-16`}>
-            <div className="lg:col-span-7">
-              <p className={eyebrow}>The Founder</p>
-              <h1 className="mt-5 font-serif text-5xl font-normal leading-[1.04] tracking-tight text-[#111827] sm:text-6xl lg:text-[72px]">
+      <div className="bg-[#FBFAF7] text-[#1D1D1F]">
+        <section aria-labelledby="founder-name" className="pb-16 pt-28 sm:pb-24 sm:pt-36">
+          <div className={container}>
+            <header>
+              <h1
+                id="founder-name"
+                className="font-sans text-[40px] font-semibold leading-[1.04] tracking-[-0.035em] text-[#1D1D1F] sm:text-[56px] lg:text-[64px]"
+              >
                 Dr. Tarun Rochwani
               </h1>
-              <p className="mt-7 max-w-xl font-serif text-2xl leading-snug text-[#111827] sm:text-[28px]">
-                Bringing structure to complex negotiations. Keeping people at the centre.
+              <p className="mt-3.5 font-sans text-[17px] font-medium tracking-[-0.01em] text-[#86601F] sm:text-[21px]">
+                Founder, Negotiation Architecture®
               </p>
-              <span aria-hidden="true" className="mt-8 block h-px w-16 bg-[#C89B59]" />
+            </header>
 
-              <dl className="mt-8 grid max-w-xl grid-cols-3 gap-6">
-                {stats.map(([value, label]) => (
-                  <div key={label} className="flex flex-col gap-1">
-                    <dt className="font-sans text-xs text-slate-500 sm:text-sm">{label}</dt>
-                    <dd className="order-first font-serif text-4xl text-[#111827] sm:text-5xl">{value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-
-            <div className="flex justify-center lg:col-span-5 lg:justify-end">
-              <figure className="relative w-full max-w-[400px]">
-                <span aria-hidden="true" className="absolute -bottom-4 -right-4 h-full w-full rounded-2xl border border-[#C89B59]/60" />
-                <div className="relative overflow-hidden rounded-2xl border border-[#E4DFD5] bg-[#ECE7DE] shadow-xl">
+            <article
+              aria-labelledby="founder-story"
+              className="mt-8 grid grid-cols-1 items-start gap-8 border-t border-[#E4DFD5] pt-8 sm:mt-12 sm:pt-12 lg:grid-cols-[minmax(0,1fr)_21rem] lg:gap-[clamp(40px,7vw,104px)]"
+            >
+              {/* Portrait: top on mobile, sticky right column on desktop */}
+              <figure className="relative order-first m-0 lg:order-last lg:sticky lg:top-[120px]">
+                <span aria-hidden="true" className="absolute -bottom-3 -right-3 hidden h-full w-full rounded border border-[#C49B5B]/60 lg:block" />
+                <div className="relative aspect-[4/3] overflow-hidden rounded border border-[#E4DFD5] bg-[#ECE7DE] shadow-[0_24px_48px_-24px_rgba(16,29,50,0.25)] lg:aspect-[4/5]">
                   <Image
                     src={founderPortrait}
                     alt="Dr. Tarun Rochwani smiling beside a waterfront in a grey checked suit"
-                    sizes="(max-width: 448px) calc(100vw - 48px), 400px"
+                    fill
+                    sizes="(max-width: 1024px) calc(100vw - 48px), 336px"
                     preload
-                    className="h-auto w-full"
+                    className="object-cover object-[center_30%]"
                   />
                 </div>
               </figure>
-            </div>
-          </div>
-        </section>
 
-        {/* Profile */}
-        <section id="profile" className="scroll-mt-24 bg-white py-20 sm:py-28">
-          <div className="mx-auto w-full max-w-[1120px] space-y-12 px-6 sm:px-10">
-            {story.map((item, index) => (
-              <article key={item.title} className="grid grid-cols-[auto_1fr] gap-6 border-t border-[#E4DFD5] pt-8 sm:gap-10">
-                <span aria-hidden="true" className="font-serif text-2xl text-[#C89B59] sm:text-3xl">{String(index + 1).padStart(2, "0")}</span>
-                <div>
-                  <h2 className="font-serif text-2xl leading-snug text-[#111827] sm:text-[28px]">{item.title}</h2>
-                  {item.paragraphs.map((text, i) => (
-                    <p key={text} className={`${body} ${i === 0 ? "mt-4 text-[#283344]" : "mt-3"}`}>{text}</p>
-                  ))}
+              {/* Story */}
+              <div className="min-w-0 max-w-[68ch]">
+                <h2
+                  id="founder-story"
+                  className="font-sans text-[28px] font-semibold leading-[1.1] tracking-[-0.03em] text-[#1D1D1F] sm:text-[38px] lg:text-[42px]"
+                >
+                  From Commercial Negotiations to Negotiation Architecture®
+                </h2>
+                <p className={`mt-6 ${paragraph}`}>
+                  On May 13, 2014, I met Karl Lagerfeld at Chanel’s 2014/15 Cruise show on a private island off the coast of
+                  Dubai. As we spoke, I was struck by the precision of his inquiry—how far he pressed his questions, down to
+                  the most practical details of caring for a garment. You could hear in every question a total immersion in
+                  his craft. That encounter prompted a lasting reflection on what it takes to command that level of mastery in
+                  one’s own discipline, and how much more you perceive when you are fully invested in the architecture of
+                  your work.
+                </p>
+
+                <div className="mt-7 space-y-[22px] sm:mt-10">
+                  <p className={paragraph}>
+                    I had first recognized the necessity of that rigor six years earlier, during the 2008 global financial
+                    crisis. When conventional market assumptions collapsed, surface-level bargaining was no longer viable. I
+                    had to examine far more closely what each party was fundamentally trying to protect, where genuine
+                    flexibility existed, and the true consequences of failing to reach an accord. That period crystallized a
+                    question that would define my subsequent career and doctoral research: How do stakeholders with competing
+                    interests move from discord to collaboration under intense pressure?
+                  </p>
+                  <p className={paragraph}>
+                    Across more than 25 years in senior corporate leadership, my work has spanned 26 countries across
+                    construction, real estate, procurement, and global supply chains. Leading multidisciplinary teams and
+                    negotiating across diverse cultural landscapes revealed how differently counterparts can interpret the
+                    exact same proposal. A contractual safeguard that gives one party confidence can signal distrust to
+                    another. Recognizing that divergence early fundamentally alters how you frame a proposition—and expands
+                    what both sides are willing to consider.
+                  </p>
                 </div>
-              </article>
-            ))}
-          </div>
-        </section>
 
-        {/* Credentials */}
-        <section className="bg-[#FBFAF7] py-20 sm:py-28">
-          <div className="mx-auto w-full max-w-[1120px] px-6 sm:px-10">
-            <h2 className="block font-sans text-[26px] font-semibold leading-tight tracking-tight text-[#171717] sm:text-[30px]">
-              Academic &amp; Executive Education
-            </h2>
+                <h3 className={subheading}>From Executive Practice to Doctoral Research</h3>
+                <div className="mt-3.5 space-y-[22px]">
+                  <p className={paragraph}>
+                    My formal study of leadership and strategic negotiation began at Harvard University and continued through
+                    executive programs at Stanford University and INSEAD. I later earned my Doctorate in Business
+                    Administration (DBA) from Clermont Business School in France, concentrating on the mechanics of shifting
+                    negotiation outcomes from discord to collaboration. My doctoral research investigated how emotional
+                    intelligence, strategic information sharing, and structured conflict resolution govern that transition
+                    within the supply chain functions of real estate development and facilities management organizations in
+                    the UAE. It provided an empirical framework to dissect a challenge I had navigated in high-stakes practice
+                    for decades.
+                  </p>
+                  <p className={paragraph}>
+                    More recently, my advanced specialization in Agentic Artificial Intelligence and Applications through IIT
+                    Madras Pravartak has extended this work into technology-augmented decision-making. Today, I am developing
+                    AI-driven models that enable negotiators to stress-test assumptions, rehearse high-friction scenarios, and
+                    evaluate strategic pathways before executing decisions that ultimately rely on human judgment.
+                  </p>
+                </div>
 
-            <div className="mt-8 border-t border-[#D5CEC1]">
-              {credentials.map((group) => {
-                const inline = group.items.every((item) => item.details.length === 0);
-                return (
-                  <div
-                    key={group.label}
-                    className="grid grid-cols-1 items-start gap-3 border-b border-[#D5CEC1] py-6 sm:py-7 md:grid-cols-[minmax(150px,0.65fr)_2fr] md:gap-[22px]"
+                <h3 className={subheading}>Why I Founded Negotiation Architecture®</h3>
+                <p className={`mt-3.5 ${paragraph}`}>
+                  I founded Negotiation Architecture® to empower not only executive teams and organizations across
+                  industries, but also individuals—whether working professionals or those navigating personal and
+                  non-corporate arenas—to deliberately design their approach before entering any high-stakes conversation.
+                  True leverage is built in preparation: uncovering what each counterpart genuinely needs, pressure-testing
+                  alternatives, calibrating strategic trade-offs, and fortifying your posture for the moments when tension
+                  escalates. Because negotiation is a universal life and leadership skill, the objective is not merely to
+                  close a deal, but to engineer durable agreements that people willingly commit to—and reliably carry
+                  through.
+                </p>
+
+                <div className="mt-9 border-t border-[#E4DFD5] pt-[26px]">
+                  <a
+                    href="https://www.linkedin.com/in/dr-tarun-rochwani-9a5a0753"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex max-w-full items-center gap-3 rounded-[7px] border border-[#0A66C2] bg-[#0A66C2] px-5 py-[13px] font-sans text-[15px] font-semibold text-white shadow-[0_3px_9px_rgba(10,102,194,0.15)] transition-colors hover:border-[#084B91] hover:bg-[#084B91] focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-[#0A66C2]"
                   >
-                    <span className="block pt-1.5 font-sans text-xs font-bold uppercase tracking-[0.09em] text-[#765522]">
-                      {group.label}
-                    </span>
-                    {inline ? (
-                      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-5">
-                        {group.items.map((item) => (
-                          <span
-                            key={item.name}
-                            className="block font-sans text-[19px] font-semibold leading-tight text-[#171717] sm:text-[clamp(19px,2.4vw,28px)]"
-                          >
-                            {item.name}
-                          </span>
-                        ))}
-                      </div>
-                    ) : (
-                      <div className="space-y-6">
-                        {group.items.map((item) => (
-                          <div key={item.name}>
-                            <span className="block font-sans text-2xl font-semibold leading-tight text-[#171717]">
-                              {item.name}
-                            </span>
-                            {item.details.map((detail) => (
-                              <span key={detail} className="mt-2 block font-sans text-base text-[#494949]">
-                                {detail}
-                              </span>
-                            ))}
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
+                    <span aria-hidden="true" className="inline-flex h-[23px] w-[23px] shrink-0 items-center justify-center rounded-[3px] bg-white text-[17px] font-extrabold leading-none text-[#0A66C2]">in</span>
+                    View LinkedIn profile →
+                  </a>
+                </div>
+              </div>
+            </article>
 
-            <div className="mt-8 flex flex-wrap items-center justify-between gap-[18px] border-t border-[#E4DFD5] pt-6">
-              <span className="block font-sans text-[15px] text-[#4F5B6A]">Connect professionally</span>
-              <a
-                href="https://www.linkedin.com/in/dr-tarun-rochwani-9a5a0753"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex max-w-full items-center gap-3 rounded-[7px] border border-[#0A66C2] bg-[#0A66C2] px-5 py-[13px] font-sans text-[15px] font-semibold text-white shadow-[0_3px_9px_rgba(10,102,194,0.15)] transition-colors hover:border-[#084B91] hover:bg-[#084B91] focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-[#0A66C2]"
-              >
-                <span aria-hidden="true" className="inline-flex h-[23px] w-[23px] shrink-0 items-center justify-center rounded-[3px] bg-white text-[17px] font-extrabold leading-none text-[#0A66C2]">in</span>
-                View LinkedIn profile →
-              </a>
+            {/* Stats */}
+            <div className="mt-12 border-t border-[#E4DFD5] pt-10 sm:mt-20 sm:pt-12">
+              <dl className="grid grid-cols-3 divide-x divide-[#E4DFD5]">
+                {stats.map(([value, label]) => (
+                  <div key={label} className="flex flex-col gap-2 px-4 first:pl-0 sm:px-10">
+                    <dt className="font-sans text-sm text-[#6E6E73] sm:text-[15px]">{label}</dt>
+                    <dd className="order-first m-0 font-sans text-[36px] font-semibold leading-none tracking-[-0.03em] text-[#1D1D1F] sm:text-[48px]">
+                      {value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="mt-8 font-sans text-[15px] tracking-[-0.008em] text-[#6E6E73]">
+                Direct oversight of multi-million dollar USD portfolios.
+              </p>
             </div>
           </div>
         </section>
