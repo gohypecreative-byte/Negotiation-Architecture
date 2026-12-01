@@ -71,9 +71,12 @@ export function ProgramsContent({ embedded = false }: EmbedProps) {
     </section>
     <section id="learning-formats" aria-label="Programmes and advisory options" className={styles.container}>
       <div className={styles.programmeCards}>{programmeDetails.map(program => <article key={program.title} id={program.id} className={styles.programmeCard}>
-        <div className={styles.programmeImage}>
-          <Image src={program.photo} alt={program.alt} fill sizes="(max-width: 800px) calc(100vw - 48px), (max-width: 1360px) 46vw, 600px" className="editorial-photo" />
-        </div>
+        <figure className={styles.programmeImage}>
+          <span aria-hidden="true" className={styles.programmeImageFrame} />
+          <div className={styles.programmeImageInner}>
+            <Image src={program.photo} alt={program.alt} fill sizes="(max-width: 800px) calc(100vw - 48px), (max-width: 1360px) 46vw, 600px" className="editorial-photo" />
+          </div>
+        </figure>
         <div className={styles.programmeBody}>
           <Eyebrow>{program.label}</Eyebrow>
           <h2>{program.title}</h2>

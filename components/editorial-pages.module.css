@@ -84,8 +84,12 @@
 .programmeCards { display: grid; gap: 72px; padding-bottom: 80px; }
 .programmeCard { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: start; gap: clamp(32px, 5vw, 72px); }
 .programmeCard + .programmeCard { border-top: 1px solid #e2e8f0; padding-top: 64px; }
-.programmeImage { position: sticky; top: 104px; align-self: start; aspect-ratio: 4 / 3; max-height: calc(100dvh - 128px); overflow: hidden; border-radius: 16px; background: #f8f9fa; }
+.programmeImage { position: sticky; top: 104px; align-self: start; margin: 0 16px 16px 0; aspect-ratio: 4 / 3; max-height: calc(100dvh - 144px); }
+.programmeImageFrame { position: absolute; inset: 16px -16px -16px 16px; border: 1px solid rgba(200, 155, 89, 0.6); border-radius: 16px; pointer-events: none; }
+.programmeImageInner { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 16px; border: 1px solid #E4DFD5; background: #ECE7DE; box-shadow: 0 20px 25px -5px rgba(17, 24, 39, 0.1), 0 8px 10px -6px rgba(17, 24, 39, 0.1); }
 .programmeCard:nth-child(even) .programmeImage { grid-column: 2; grid-row: 1; }
+.programmeCard:nth-child(even) .programmeImageFrame { inset: 16px 16px -16px -16px; }
+.programmeCard:nth-child(even) .programmeImage { margin: 0 0 16px 16px; }
 .programmeCard:nth-child(even) .programmeBody { grid-column: 1; grid-row: 1; }
 .programmeImage img { object-fit: cover; }
 .programmeBody { min-width: 0; padding: 4px 0 0; }

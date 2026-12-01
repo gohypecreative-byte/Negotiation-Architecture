@@ -3,14 +3,14 @@
 import { source, stages } from "@/lib/negotiation-content";
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
-import { CONTACT_EMAIL, OFFICE_ADDRESS_LINES, OFFICE_NAME } from "@/lib/contact";
+import { CONTACT_EMAIL, OFFICE_NAME } from "@/lib/contact";
 import founderPortraitPhoto from "../public/web-image/founder-portrait.jpeg";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BaseHeroBanner } from "./base-hero-banner";
 import { ClosingCta } from "./closing-cta";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, Mail, MapPin, Menu, X } from "lucide-react";
+import { ArrowRight, Mail, Menu, X } from "lucide-react";
 
 // =========================================================================
 // SECTION 1: HEADER & NAVIGATION
@@ -125,9 +125,9 @@ export function SiteHeader({ hideDuringHero = false }: { hideDuringHero?: boolea
           <div className="flex shrink-0 items-center gap-4">
             <Link
               href="/contact"
-              className="bg-[#C89B59] hover:bg-[#D9AB64] px-5 sm:px-6 py-2.5 rounded-full transition-all hidden xl:flex whitespace-nowrap items-center gap-2 shadow-sm hover:shadow-md text-white font-sans font-medium text-sm tracking-normal"
+              className="bg-[#C89B59] hover:bg-[#D9AB64] px-5 sm:px-6 py-2.5 rounded-full transition-all hidden xl:flex whitespace-nowrap items-center gap-2 shadow-sm hover:shadow-md text-white font-sans font-semibold text-sm tracking-normal"
             >
-              <span>Start a conversation</span>
+              <span>Start a conversation</span> <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
 
             {/* Mobile Hamburger Button */}
@@ -170,9 +170,9 @@ export function SiteHeader({ hideDuringHero = false }: { hideDuringHero?: boolea
               <Link
                 href="/contact"
                 onClick={() => setMobileOpen(false)}
-                className="w-full mt-2 bg-[#C89B59] text-white font-medium py-3 rounded-full text-sm flex items-center justify-center gap-2"
+                className="w-full mt-2 bg-[#C89B59] text-white font-semibold py-3 rounded-full text-sm flex items-center justify-center gap-2"
               >
-                <span>Start a conversation</span>
+                <span>Start a conversation</span> <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
           </motion.div>
@@ -224,7 +224,7 @@ export function PrimaryButton({ onClick, children }: { onClick: () => void; chil
   return (
     <button
       onClick={onClick}
-      className="inline-flex items-center gap-2 bg-[#C89B59] hover:bg-[#D9AB64] px-7 py-3 rounded-full transition-colors cursor-pointer text-white font-sans font-medium text-sm tracking-normal"
+      className="inline-flex items-center gap-2 bg-[#C89B59] hover:bg-[#D9AB64] px-7 py-3 rounded-full transition-colors cursor-pointer text-white font-sans font-semibold text-sm tracking-normal"
     >
       <span>{children}</span>
       <ArrowRight className="w-4 h-4" />
@@ -482,9 +482,9 @@ export function SiteFooter() {
             <p className="mt-6 max-w-sm font-sans text-sm leading-relaxed tracking-[0.06em] text-[#D8BE96]">{FOOTER_TAGLINE}</p>
             <Link
               href="/contact"
-              className="group mt-7 inline-flex min-h-12 items-center rounded-full border border-[#C89B59]/70 px-6 py-3 font-sans text-sm font-semibold text-white transition-colors hover:border-[#E2BD82] hover:bg-[#C89B59]/15 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C89B59]"
+              className="group mt-7 inline-flex min-h-12 items-center gap-2 rounded-full border border-[#C89B59]/70 px-6 py-3 font-sans text-sm font-semibold text-white transition-colors hover:border-[#E2BD82] hover:bg-[#C89B59]/15 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C89B59]"
             >
-              Start a conversation
+              Start a conversation <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
 
@@ -509,13 +509,6 @@ export function SiteFooter() {
                   <Mail className="h-4 w-4 shrink-0 text-[#C89B59]" aria-hidden="true" />
                   <span className="min-w-0 break-words [overflow-wrap:anywhere]">{CONTACT_EMAIL}</span>
                 </a>
-              </li>
-              <li className="flex gap-2.5 pt-2">
-                <MapPin className="mt-1 h-4 w-4 shrink-0 text-[#C89B59]" aria-hidden="true" />
-                <address className="not-italic leading-relaxed">
-                  {OFFICE_NAME}
-                  {OFFICE_ADDRESS_LINES.map((line) => <span key={line}><br />{line}</span>)}
-                </address>
               </li>
             </ul>
           </div>
