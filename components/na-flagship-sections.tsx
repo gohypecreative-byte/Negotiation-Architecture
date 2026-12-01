@@ -1587,7 +1587,7 @@ export function InstitutionalFooter({ theme = "vellum" }: FlagshipProps) {
             height={150}
             className="h-20 w-auto object-contain hover:scale-105 transition-transform"
           />
-          <div className="text-xs font-serif font-bold tracking-[0.3em] uppercase text-[#A8741F] mt-4">
+          <div className="text-sm sm:text-base font-sans font-bold tracking-[0.12em] uppercase text-[#8A5D14] mt-4">
             Structure · Precision · Influence by Design
           </div>
         </div>

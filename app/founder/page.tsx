@@ -47,14 +47,13 @@ export default function FounderPage() {
               {/* Portrait: top on mobile, sticky right column on desktop */}
               <figure className="relative order-first m-0 lg:order-last lg:sticky lg:top-[120px]">
                 <span aria-hidden="true" className="absolute -bottom-3 -right-3 hidden h-full w-full rounded border border-[#C49B5B]/60 lg:block" />
-                <div className="relative aspect-[4/3] overflow-hidden rounded border border-[#E4DFD5] bg-[#ECE7DE] shadow-[0_24px_48px_-24px_rgba(16,29,50,0.25)] lg:aspect-[4/5]">
+                <div className="relative overflow-hidden rounded border border-[#E4DFD5] bg-[#ECE7DE] shadow-[0_24px_48px_-24px_rgba(16,29,50,0.25)]">
                   <Image
                     src={founderPortrait}
                     alt="Dr. Tarun Rochwani smiling beside a waterfront in a grey checked suit"
-                    fill
                     sizes="(max-width: 1024px) calc(100vw - 48px), 336px"
                     preload
-                    className="object-cover object-[center_30%]"
+                    className="block h-auto w-full"
                   />
                 </div>
               </figure>

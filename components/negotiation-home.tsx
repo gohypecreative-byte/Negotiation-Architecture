@@ -93,18 +93,18 @@ export function SiteHeader({ hideDuringHero = false }: { hideDuringHero?: boolea
               />
             </div>
             <div className="flex flex-col">
-              <span className="text-white font-sans font-bold text-sm sm:text-[15px] tracking-[0.14em] uppercase leading-tight group-hover:text-[#C89B59] transition-colors">
+              <span className="text-white font-sans font-bold text-[15px] sm:text-[17px] tracking-[0.14em] uppercase leading-tight group-hover:text-[#C89B59] transition-colors">
                 Negotiation
               </span>
-              <span className="text-[#C89B59] font-sans font-bold text-xs sm:text-[13px] tracking-[0.14em] uppercase leading-tight">
+              <span className="text-[#C89B59] font-sans font-bold text-[13px] sm:text-[15px] tracking-[0.14em] uppercase leading-tight">
                 Architecture<sup className="text-[9px] font-normal">®</sup>
               </span>
-              <small className="mt-1 whitespace-nowrap font-sans text-[9px] sm:text-[10px] tracking-[0.06em] sm:tracking-[0.08em] text-slate-400">{TAGLINE}</small>
+              <small className="mt-1 whitespace-nowrap font-sans font-semibold text-[11px] sm:text-[13px] tracking-[0.02em] sm:tracking-[0.04em] text-slate-100">{TAGLINE}</small>
             </div>
           </Link>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-4 xl:gap-6 text-sm font-sans font-medium text-slate-200">
+          <nav className="hidden lg:flex items-center gap-4 xl:gap-6 text-sm 2xl:text-[15px] font-sans font-semibold text-slate-100">
             {navLinks.map((link) => (
               <Link
                 key={link.label}
