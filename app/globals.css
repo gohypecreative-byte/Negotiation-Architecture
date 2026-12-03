@@ -652,6 +652,15 @@ html.lenis body {
   height: 100svh;
   overflow: hidden;
 }
+
+
+
+
+
+
+
+
+
 /* Frames fill the whole viewport (the header is hidden while the hero is on
    screen). Wide screens crop a thin centred margin; the 16:9 frames keep their
    logo and captions inside it. Narrower screens show the uncropped frame. */

@@ -19,7 +19,7 @@ const HEADLINES: Record<PageKey, { kicker: string; headline: string; detail: str
   about: { kicker: "About", headline: "Negotiation science, strategic preparation and behavioural awareness.", detail: "The philosophy behind Negotiation Architecture®." },
   methodology: { kicker: "Strategic Negotiation Framework", headline: "Understand · Analyse · Design · Engage · Achieve", detail: "A research-informed, five-stage methodology." },
   programmes: { kicker: "Programmes & Advisory", headline: "Negotiation coaching, training & certification.", detail: "Executive advisory · Corporate training · Certification · She Negotiates" },
-  founder: { kicker: "Executive Negotiation Coach & Founder", headline: "Dr. Tarun Rochwani", detail: "25+ Years · 26 Countries · 5 Continents" },
+  founder: { kicker: "Founder | Executive Negotiation & Leadership Coach", headline: "Dr. Tarun Rochwani", detail: "25+ Years · 26 Countries · 5 Continents" },
   contact: { kicker: "Contact", headline: "Start a conversation.", detail: "Executive advisory, coaching, certification and team development." },
   privacy: { kicker: "Privacy Policy", headline: "How personal information is collected, used and protected.", detail: "NegoScience Leadership Consulting" },
   terms: { kicker: "Terms of Service", headline: "Terms governing our website, programmes and services.", detail: "NegoScience Leadership Consulting" },

@@ -21,7 +21,7 @@ const profileJsonLd = {
         "@type": "Person",
         "@id": `${SITE_URL}/#person`,
         name: "Dr. Tarun Rochwani",
-        jobTitle: "Executive Negotiation Coach",
+        jobTitle: "Founder | Executive Negotiation & Leadership Coach",
         image: `${SITE_URL}/web-image/dr-tarun-rochwani-founder.jpg`,
         sameAs: [LINKEDIN_URL],
       },
@@ -58,7 +58,7 @@ export default function FounderPage() {
                 Dr. Tarun Rochwani
               </h1>
               <p className="mt-3.5 font-sans text-[17px] font-medium tracking-[-0.01em] text-[#86601F] sm:text-[21px]">
-                Founder, Negotiation Architecture®
+                Founder | Executive Negotiation &amp; Leadership Coach
               </p>
             </header>
 

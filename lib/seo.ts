@@ -61,7 +61,7 @@ export const PAGES: Record<PageKey, PageSeo> = {
   founder: {
     path: "/founder",
     name: "The Founder",
-    title: "Dr. Tarun Rochwani — Executive Negotiation Coach",
+    title: "Dr. Tarun Rochwani — Executive Negotiation & Leadership Coach",
     description:
       "Meet Dr. Tarun Rochwani, executive negotiation coach and founder of Negotiation Architecture®, with over 25 years of leadership across 26 countries.",
     ogType: "profile",
@@ -106,7 +106,7 @@ export function pageMetadata(key: PageKey): Metadata {
     url: `${SITE_URL}/og/${key}`,
     width: 1200,
     height: 630,
-    alt: key === "founder" ? "Dr. Tarun Rochwani — Executive Negotiation Coach & Founder, Negotiation Architecture®" : `${page.name} — ${SITE_NAME}`,
+    alt: key === "founder" ? "Dr. Tarun Rochwani — Founder | Executive Negotiation & Leadership Coach, Negotiation Architecture®" : `${page.name} — ${SITE_NAME}`,
   };
 
   return {
