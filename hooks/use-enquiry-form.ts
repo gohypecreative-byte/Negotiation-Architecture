@@ -6,6 +6,7 @@ export function useEnquiryForm() {
   const pending = useRef(false);
   const [sending, setSending] = useState(false);
   const [status, setStatus] = useState("");
+  const [succeeded, setSucceeded] = useState(false);
 
   async function submitEnquiry(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -25,8 +26,8 @@ export function useEnquiryForm() {
       if (!response.ok || !result.success) {
         throw new Error(result.error || "Unable to send your enquiry. Please try again.");
       }
-      setStatus("Thank you. Your enquiry has been sent. We will be in touch soon.");
       form.reset();
+      setSucceeded(true);
     } catch (error) {
       setStatus(error instanceof Error ? error.message : "Unable to send your enquiry. Please try again.");
     } finally {
@@ -35,5 +36,5 @@ export function useEnquiryForm() {
     }
   }
 
-  return { sending, status, submitEnquiry };
+  return { sending, status, succeeded, submitEnquiry };
 }

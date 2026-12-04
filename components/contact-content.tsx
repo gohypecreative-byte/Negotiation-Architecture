@@ -3,7 +3,7 @@
 // Contact page — content from Negotiation_Architecture_Masters_Updated_Website.html#contact.
 import { useEffect, useRef } from "react";
 import Link from "next/link";
-import { ArrowRight, Mail } from "lucide-react";
+import { ArrowRight, CheckCircle, Mail } from "lucide-react";
 import { useEnquiryForm } from "@/hooks/use-enquiry-form";
 import { CONTACT_EMAIL } from "@/lib/contact";
 
@@ -23,7 +23,7 @@ const field =
   "mt-2 block w-full rounded-lg border border-[#E4DFD5] bg-[#FBFAF7] px-4 py-3 font-sans text-base text-[#111827] transition-colors placeholder:text-slate-400 focus:border-[#A8741F] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C89B59]/30";
 
 export function ContactContent() {
-  const { sending, status, submitEnquiry } = useEnquiryForm();
+  const { sending, status, succeeded, submitEnquiry } = useEnquiryForm();
   const interestRef = useRef<HTMLSelectElement>(null);
 
   useEffect(() => {
@@ -33,6 +33,10 @@ export function ContactContent() {
     const value = interestAliases[requested] ?? requested;
     if (interests.includes(value)) select.value = value;
   }, []);
+
+  useEffect(() => {
+    if (succeeded) window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [succeeded]);
 
   return (
     <div className="bg-white text-[#111827]">
@@ -54,6 +58,19 @@ export function ContactContent() {
             {CONTACT_EMAIL}
           </a>
 
+          {succeeded ? (
+            <div className="mt-10 flex w-full flex-col items-center gap-6 rounded-2xl border border-[#E4DFD5] bg-white px-8 py-14 text-center shadow-sm">
+              <CheckCircle className="h-12 w-12 text-[#A8741F]" aria-hidden="true" />
+              <h2 className="font-serif text-2xl font-normal leading-tight text-[#111827] sm:text-3xl">
+                Thank you for your enquiry.
+              </h2>
+              <div className="max-w-md space-y-4 font-sans text-base leading-relaxed text-slate-600">
+                <p>Your message has been successfully received. An acknowledgement has been sent to your email address.</p>
+                <p>Our team will be in touch within two to three business days.</p>
+                <p>We look forward to the conversation.</p>
+              </div>
+            </div>
+          ) : (
           <form id="enquiry" onSubmit={submitEnquiry} className="mt-10 grid w-full scroll-mt-32 grid-cols-1 gap-y-6 text-left">
             <div hidden aria-hidden="true">
               <label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
@@ -105,6 +122,7 @@ export function ContactContent() {
 
             <span role="status" className="block font-sans text-sm text-[#283344]" hidden={!status}>{status}</span>
           </form>
+          )}
         </div>
       </section>
 
