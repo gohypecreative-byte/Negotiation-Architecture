@@ -29,7 +29,7 @@ export function useEnquiryForm() {
       form.reset();
       setSucceeded(true);
     } catch (error) {
-      setStatus(error instanceof Error ? error.message : "Unable to send your enquiry. Please try again.");
+      setStatus(error instanceof Error ? error.message : "We could not submit your enquiry at this time. Please try again or contact us directly at t@negotiationarchitecture.com. Your entered information has been retained.");
     } finally {
       pending.current = false;
       setSending(false);

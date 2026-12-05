@@ -62,12 +62,10 @@ export function ContactContent() {
             <div className="mt-10 flex w-full flex-col items-center gap-6 rounded-2xl border border-[#E4DFD5] bg-white px-8 py-14 text-center shadow-sm">
               <CheckCircle className="h-12 w-12 text-[#A8741F]" aria-hidden="true" />
               <h2 className="font-serif text-2xl font-normal leading-tight text-[#111827] sm:text-3xl">
-                Thank you for your enquiry.
+                Thank you for reaching out.
               </h2>
               <div className="max-w-md space-y-4 font-sans text-base leading-relaxed text-slate-600">
-                <p>Your message has been successfully received. An acknowledgement has been sent to your email address.</p>
-                <p>Our team will be in touch within two to three business days.</p>
-                <p>We look forward to the conversation.</p>
+                <p>Your enquiry has been received. We look forward to connecting with you.</p>
               </div>
             </div>
           ) : (
@@ -116,7 +114,7 @@ export function ContactContent() {
               aria-busy={sending}
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#C89B59] px-8 py-3.5 font-sans text-sm font-semibold text-white transition-colors hover:bg-[#A8741F] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8741F] disabled:opacity-60"
             >
-              {sending ? "Sending…" : "Send enquiry"} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              {sending ? "Sending your enquiry…" : "Send enquiry"} <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
             </div>
 
