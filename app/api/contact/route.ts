@@ -120,6 +120,7 @@ export async function POST(request: Request) {
     if (!notificationResult.accepted.length) throw new Error("Recipient rejected");
 
     // Customer acknowledgement — sent separately; failure is logged but does not affect the enquiry acceptance.
+    let acknowledgementSent = false;
     try {
       await transport.sendMail({
         from: { name: "Negotiation Architecture®", address: SMTP_USER },
@@ -144,11 +145,12 @@ export async function POST(request: Request) {
         ].join("\n"),
         disableFileAccess: true, disableUrlAccess: true,
       });
+      acknowledgementSent = true;
     } catch {
       console.error(`[enquiry ${enquiryId}] Acknowledgement email failed for ${values.email}`);
     }
 
-    return Response.json({ success: true });
+    return Response.json({ success: true, acknowledgementSent });
   } catch {
     return Response.json({ error: "We could not submit your enquiry at this time. Please try again or contact us directly at t@negotiationarchitecture.com. Your entered information has been retained." }, { status: 502 });
   } finally {

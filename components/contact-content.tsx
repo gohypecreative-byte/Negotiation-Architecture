@@ -33,7 +33,7 @@ const field =
   "mt-2 block w-full rounded-lg border border-[#E4DFD5] bg-[#FBFAF7] px-4 py-3 font-sans text-base text-[#111827] transition-colors placeholder:text-slate-400 focus:border-[#A8741F] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C89B59]/30";
 
 export function ContactContent() {
-  const { sending, status, succeeded, submitEnquiry } = useEnquiryForm();
+  const { sending, status, succeeded, acknowledgementSent, submitEnquiry } = useEnquiryForm();
   const interestRef = useRef<HTMLSelectElement>(null);
 
   useEffect(() => {
@@ -72,10 +72,15 @@ export function ContactContent() {
             <div className="mt-10 flex w-full flex-col items-center gap-6 rounded-2xl border border-[#E4DFD5] bg-white px-8 py-14 text-center shadow-sm">
               <CheckCircle className="h-12 w-12 text-[#A8741F]" aria-hidden="true" />
               <h2 className="font-serif text-2xl font-normal leading-tight text-[#111827] sm:text-3xl">
-                Thank you for reaching out.
+                Thank you for your enquiry.
               </h2>
               <div className="max-w-md space-y-4 font-sans text-base leading-relaxed text-slate-600">
-                <p>Your enquiry has been received. We look forward to connecting with you.</p>
+                <p>Your message has been successfully received.</p>
+                <p>We will review your requirements and be in touch within one to two business days.</p>
+                <p>We look forward to the conversation.</p>
+                {acknowledgementSent && (
+                  <p className="text-sm text-slate-500">An acknowledgement has been sent to your email address.</p>
+                )}
               </div>
             </div>
           ) : (

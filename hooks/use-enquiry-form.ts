@@ -7,6 +7,7 @@ export function useEnquiryForm() {
   const [sending, setSending] = useState(false);
   const [status, setStatus] = useState("");
   const [succeeded, setSucceeded] = useState(false);
+  const [acknowledgementSent, setAcknowledgementSent] = useState(false);
 
   async function submitEnquiry(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -27,6 +28,7 @@ export function useEnquiryForm() {
         throw new Error(result.error || "Unable to send your enquiry. Please try again.");
       }
       form.reset();
+      setAcknowledgementSent(Boolean(result.acknowledgementSent));
       setSucceeded(true);
     } catch (error) {
       setStatus(error instanceof Error ? error.message : "We could not submit your enquiry at this time. Please try again or contact us directly at t@negotiationarchitecture.com. Your entered information has been retained.");
@@ -36,5 +38,5 @@ export function useEnquiryForm() {
     }
   }
 
-  return { sending, status, succeeded, submitEnquiry };
+  return { sending, status, succeeded, acknowledgementSent, submitEnquiry };
 }
