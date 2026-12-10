@@ -41,16 +41,24 @@ export async function POST(request: Request) {
     return Response.json({ error: "Invalid enquiry." }, { status: 400 });
   }
   if (data.website) return Response.json({ success: true });
-  const limits = { name: 120, organisation: 200, email: 200, interest: 200, message: 4000 };
+  const limits = { name: 120, email: 200, countryCode: 10, mobile: 30, organisation: 200, interest: 200, preferredContact: 40, message: 4000 };
+  const optionalKeys = new Set(["organisation", "countryCode", "mobile"]);
   const values: Record<string, string> = {};
   for (const [key, max] of Object.entries(limits)) {
     const value = data[key];
-    if (typeof value !== "string" || value.length > max || (key !== "organisation" && !value.trim())) {
+    if (optionalKeys.has(key) && value === undefined) {
+      values[key] = "";
+      continue;
+    }
+    if (typeof value !== "string" || value.length > max || (!optionalKeys.has(key) && !value.trim())) {
       return Response.json({ error: "Please check your enquiry details." }, { status: 400 });
     }
     values[key] = value.trim();
   }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email) || /[\r\n]/.test(values.name + values.email + values.interest)) {
+  if (!data.privacyAccepted) {
+    return Response.json({ error: "Please acknowledge the Privacy Policy." }, { status: 400 });
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email) || /[\r\n]/.test(values.name + values.email + values.interest + values.preferredContact)) {
     return Response.json({ error: "Please enter a valid name and email address." }, { status: 400 });
   }
   const { SMTP_HOST, SMTP_USER, SMTP_PASSWORD } = process.env;
@@ -79,18 +87,33 @@ export async function POST(request: Request) {
       from: { name: "Negotiation Architecture®", address: SMTP_USER },
       to: CONTACT_EMAIL,
       replyTo: { name: values.name, address: values.email },
-      subject: `Website enquiry — ${values.interest}`,
+      subject: `New website enquiry — ${values.interest}`,
       text: [
-        `Name: ${values.name}`,
-        `Organisation: ${values.organisation || "Not provided"}`,
-        `Email: ${values.email}`,
-        `Area of interest: ${values.interest}`,
+        `NEGOTIATION ARCHITECTURE®`,
         ``,
-        `Message:`,
+        `New Website Enquiry`,
+        ``,
+        `Enquiry reference: ${enquiryId}`,
+        `Date and time: ${receivedFormatted}`,
+        ``,
+        `Client details`,
+        ``,
+        `Name: ${values.name}`,
+        `Email: ${values.email}`,
+        `Mobile: ${[values.countryCode, values.mobile].filter(Boolean).join(" ") || "Not Provided"}`,
+        `Organisation: ${values.organisation || "Not Provided"}`,
+        `Area of interest: ${values.interest}`,
+        `Preferred method of contact: ${values.preferredContact}`,
+        ``,
+        `Client enquiry`,
+        ``,
         values.message,
         ``,
-        `Reference: ${enquiryId}`,
-        `Received: ${receivedFormatted}`,
+        `Response status: Awaiting response`,
+        ``,
+        `Please respond within one to two business days using the client’s preferred method of contact.`,
+        ``,
+        `This enquiry was submitted through www.negotiationarchitecture.com.`,
       ].join("\n"),
       disableFileAccess: true, disableUrlAccess: true,
     });
@@ -110,7 +133,7 @@ export async function POST(request: Request) {
           ``,
           `We have received your enquiry and appreciate your interest in our programmes and advisory services.`,
           ``,
-          `We will review your requirements and be in touch within two business days.`,
+          `We will review your requirements and be in touch within one to two business days.`,
           ``,
           `We look forward to the conversation.`,
           ``,

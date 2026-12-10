@@ -6,16 +6,26 @@ import Link from "next/link";
 import { ArrowRight, CheckCircle, Mail } from "lucide-react";
 import { useEnquiryForm } from "@/hooks/use-enquiry-form";
 import { CONTACT_EMAIL } from "@/lib/contact";
+import { COUNTRY_CODES } from "@/lib/country-codes";
 
-const interests = ["Advisory", "Certification", "Diagnostic", "Coaching", "Team development", "She Negotiates", "Other"];
+const interests = [
+  "Executive Advisory",
+  "One-to-One Coaching",
+  "Negotiation Readiness Diagnostic",
+  "Certification",
+  "Corporate & Team Development",
+  "She Negotiates",
+  "Other",
+];
 
 // Programme pages link here with ?interest=<offer title>; map those onto the options above.
 const interestAliases: Record<string, string> = {
-  "Executive Advisory": "Advisory",
-  "One-to-One Coaching": "Coaching",
-  "Negotiation Readiness Diagnostic": "Diagnostic",
+  Advisory: "Executive Advisory",
+  Coaching: "One-to-One Coaching",
+  Diagnostic: "Negotiation Readiness Diagnostic",
   "Negotiation Architecture® Certification": "Certification",
-  "Workshops & tailored learning": "Team development",
+  "Team development": "Corporate & Team Development",
+  "Workshops & tailored learning": "Corporate & Team Development",
 };
 
 const label = "block font-sans text-sm font-medium text-[#111827]";
@@ -75,44 +85,90 @@ export function ContactContent() {
             </div>
 
             <label htmlFor="enquiry-name" className={label}>
-              Your name
-              <input id="enquiry-name" name="name" autoComplete="name" required maxLength={120} className={field} />
-            </label>
-            <label htmlFor="enquiry-organisation" className={label}>
-              Organisation
-              <input id="enquiry-organisation" name="organisation" autoComplete="organization" maxLength={200} className={field} />
+              Full name <span className="text-red-600" aria-hidden="true">*</span>
+              <input id="enquiry-name" name="name" autoComplete="name" required maxLength={120} placeholder="Enter your full name" className={field} />
             </label>
             <label htmlFor="enquiry-email" className={label}>
-              Email address
-              <input id="enquiry-email" name="email" type="email" autoComplete="email" required maxLength={200} className={field} />
+              Email address <span className="text-red-600" aria-hidden="true">*</span>
+              <input id="enquiry-email" name="email" type="email" autoComplete="email" required maxLength={200} placeholder="Enter your email address" className={field} />
+            </label>
+            <div className={label}>
+              <label htmlFor="enquiry-mobile">Mobile number with country code</label>
+              <div className="mt-2 flex gap-3">
+                <select
+                  id="enquiry-country-code"
+                  name="countryCode"
+                  autoComplete="tel-country-code"
+                  aria-label="Country code"
+                  defaultValue=""
+                  className={`${field} mt-0 !w-28 shrink-0 px-2.5`}
+                >
+                  <option value="">Code</option>
+                  {COUNTRY_CODES.map(({ code, country }) => (
+                    <option key={`${country}-${code}`} value={code}>
+                      {code} ({country})
+                    </option>
+                  ))}
+                </select>
+                <input
+                  id="enquiry-mobile"
+                  name="mobile"
+                  type="tel"
+                  autoComplete="tel-national"
+                  aria-label="Mobile number"
+                  placeholder="Enter your mobile number"
+                  maxLength={30}
+                  className={`${field} mt-0 flex-1`}
+                />
+              </div>
+            </div>
+            <label htmlFor="enquiry-organisation" className={label}>
+              Organisation
+              <input id="enquiry-organisation" name="organisation" autoComplete="organization" maxLength={200} placeholder="Enter your organisation" className={field} />
             </label>
             <label htmlFor="enquiry-interest" className={label}>
-              Area of interest
+              Area of interest <span className="text-red-600" aria-hidden="true">*</span>
               <select ref={interestRef} id="enquiry-interest" name="interest" required defaultValue="" className={field}>
-                <option value="" disabled>Select an area</option>
+                <option value="" disabled>Select your area of interest</option>
                 {interests.map((interest) => <option key={interest}>{interest}</option>)}
+              </select>
+            </label>
+            <label htmlFor="enquiry-preferred-contact" className={label}>
+              Preferred method of contact <span className="text-red-600" aria-hidden="true">*</span>
+              <select id="enquiry-preferred-contact" name="preferredContact" required defaultValue="Email" className={field}>
+                <option value="Email">Email</option>
+                <option value="Phone">Phone</option>
               </select>
             </label>
 
             <label htmlFor="enquiry-message" className={`${label}`}>
-              How can we help?
-              <textarea id="enquiry-message" name="message" rows={5} required maxLength={4000} className={`${field} min-h-36 resize-y`} />
+              How can we assist you? <span className="text-red-600" aria-hidden="true">*</span>
+              <textarea id="enquiry-message" name="message" rows={5} required maxLength={4000} placeholder="Please tell us briefly about your requirements." className={`${field} min-h-36 resize-y`} />
             </label>
 
-            <div className="flex flex-col-reverse gap-5 border-t border-[#E4DFD5] pt-6 sm:flex-row sm:items-center sm:justify-between">
-            <span className="block font-sans text-sm leading-relaxed text-slate-600">
-              Your enquiry will be treated confidentially. See our{" "}
-              <Link href="/privacy-policy" className="text-[#111827] underline decoration-[#C89B59] underline-offset-4 hover:text-[#A8741F]">
-                Privacy Policy
-              </Link>
-              .
-            </span>
+            <div className="flex flex-col gap-5 border-t border-[#E4DFD5] pt-6 sm:flex-row sm:items-center sm:justify-between">
+            <label htmlFor="enquiry-privacy" className="flex cursor-pointer items-start gap-3 font-sans text-sm leading-relaxed text-slate-600">
+              <input
+                id="enquiry-privacy"
+                name="privacyAccepted"
+                type="checkbox"
+                required
+                className="mt-1 h-4 w-4 shrink-0 rounded border-[#E4DFD5] accent-[#A8741F] focus:outline-none focus:ring-2 focus:ring-[#C89B59]/30"
+              />
+              <span>
+                I acknowledge that my enquiry will be treated confidentially in accordance with the{" "}
+                <Link href="/privacy-policy" className="text-[#111827] underline decoration-[#C89B59] underline-offset-4 hover:text-[#A8741F]">
+                  Privacy Policy
+                </Link>
+                . <span className="text-red-600" aria-hidden="true">*</span>
+              </span>
+            </label>
 
             <button
               type="submit"
               disabled={sending}
               aria-busy={sending}
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#C89B59] px-8 py-3.5 font-sans text-sm font-semibold text-white transition-colors hover:bg-[#A8741F] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8741F] disabled:opacity-60"
+              className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#C89B59] px-8 py-3.5 font-sans text-sm font-semibold text-white transition-colors hover:bg-[#A8741F] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8741F] disabled:opacity-60"
             >
               {sending ? "Sending your enquiry…" : "Send enquiry"} <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
