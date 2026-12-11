@@ -58,21 +58,21 @@ export function ContactContent() {
   return (
     <div className="bg-white text-[#111827]">
       {/* Contact heading + enquiry form, one section */}
-      <section className="bg-[#FBFAF7] pb-16 pt-32 sm:pb-24 sm:pt-40">
-        <div className="mx-auto flex w-full flex-col items-center px-6 text-center sm:px-10" style={{ maxWidth: 760 }}>
+      <section className="bg-[#FBFAF7] pb-16 pt-36 sm:pb-24 sm:pt-40">
+        <div className="mx-auto flex w-full min-w-0 flex-col items-center px-5 text-center sm:px-10" style={{ maxWidth: 760 }}>
           <span className="block font-sans text-sm font-semibold uppercase tracking-wider text-[#A8741F]">Contact</span>
           {/* Inner span opts out of the global h1 size so this matches the home page section headings. */}
           <h1 className="mt-4">
-            <span className="block font-serif text-4xl font-normal leading-[1.1] tracking-tight text-[#111827] sm:text-5xl">
+            <span className="block text-balance font-serif text-[2rem] font-normal leading-[1.15] tracking-tight text-[#111827] sm:text-5xl">
               Start a conversation
             </span>
           </h1>
           <a
             href={`mailto:${CONTACT_EMAIL}`}
-            className="mt-4 inline-flex items-center gap-2.5 font-sans text-lg text-slate-600 transition-colors hover:text-[#A8741F] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8741F]"
+            className="mt-4 inline-flex max-w-full items-center gap-2 font-sans text-sm text-slate-600 transition-colors hover:text-[#A8741F] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8741F] sm:gap-2.5 sm:text-lg"
           >
-            <Mail className="h-5 w-5 text-[#A8741F]" aria-hidden="true" />
-            {CONTACT_EMAIL}
+            <Mail className="h-5 w-5 shrink-0 text-[#A8741F]" aria-hidden="true" />
+            <span className="min-w-0 break-words">{CONTACT_EMAIL}</span>
           </a>
 
           {succeeded ? (
@@ -108,7 +108,7 @@ export function ContactContent() {
               <label htmlFor="enquiry-mobile">
                 Mobile number {mobileRequired ? <span className="text-red-600" aria-hidden="true">*</span> : <span className="font-normal text-slate-500">(optional)</span>}
               </label>
-              <div className="mt-2 flex gap-3">
+              <div className="enquiry-phone-fields mt-2 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <EnquirySelect
                   id="enquiry-country-code"
                   name="countryCode"
@@ -127,7 +127,7 @@ export function ContactContent() {
                   aria-label="Mobile number"
                   placeholder="Enter your mobile number"
                   maxLength={30}
-                  className={`${field} mt-0 min-w-0 flex-1`}
+                  className={`${field} min-w-0 sm:flex-1`}
                 />
               </div>
               {mobileRequired && (

@@ -7,6 +7,7 @@
   gap: 0.75rem;
   width: 100%;
   min-height: 50px;
+  height: 50px;
   margin-top: 0.5rem;
   padding: 0.75rem 1rem;
   border: 1px solid #E4DFD5;
@@ -15,6 +16,7 @@
   color: #111827;
   font-family: var(--font-sans);
   font-size: 1rem;
+  line-height: 1.5;
   font-weight: 400;
   text-align: left;
   cursor: pointer;
@@ -31,9 +33,29 @@
 
 .enquiry-select-compact {
   margin-top: 0;
-  width: 12rem;
-  max-width: 48%;
+  width: 100%;
   flex-shrink: 0;
+}
+
+#enquiry .enquiry-phone-fields > .enquiry-select-trigger,
+#enquiry .enquiry-phone-fields > input[type="tel"] {
+  box-sizing: border-box;
+  height: 50px;
+  min-height: 50px;
+  max-height: 50px;
+  margin-top: 0;
+  margin-bottom: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+@media (min-width: 640px) {
+  .enquiry-select-compact {
+    width: 12rem;
+    max-width: 48%;
+  }
 }
 
 .enquiry-select-icon {
