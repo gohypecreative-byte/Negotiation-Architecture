@@ -1,11 +1,12 @@
 "use client";
 
 // Contact page — content from Negotiation_Architecture_Masters_Updated_Website.html#contact.
-import { useEffect, useRef } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { ArrowRight, CheckCircle, Mail } from "lucide-react";
 import { useEnquiryForm } from "@/hooks/use-enquiry-form";
 import { CONTACT_EMAIL } from "@/lib/contact";
+import { EnquirySelect } from "@/components/enquiry-select";
 import { COUNTRY_CODES } from "@/lib/country-codes";
 
 const interests = [
@@ -28,21 +29,27 @@ const interestAliases: Record<string, string> = {
   "Workshops & tailored learning": "Corporate & Team Development",
 };
 
+function subscribeToLocation(onChange: () => void) {
+  window.addEventListener("popstate", onChange);
+  return () => window.removeEventListener("popstate", onChange);
+}
+
+function getRequestedInterest() {
+  const requested = new URLSearchParams(window.location.search).get("interest");
+  const value = requested ? interestAliases[requested] ?? requested : null;
+  return value && interests.includes(value) ? value : null;
+}
+
 const label = "block font-sans text-sm font-medium text-[#111827]";
 const field =
   "mt-2 block w-full rounded-lg border border-[#E4DFD5] bg-[#FBFAF7] px-4 py-3 font-sans text-base text-[#111827] transition-colors placeholder:text-slate-400 focus:border-[#A8741F] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C89B59]/30";
 
 export function ContactContent() {
   const { sending, status, succeeded, acknowledgementSent, submitEnquiry } = useEnquiryForm();
-  const interestRef = useRef<HTMLSelectElement>(null);
-
-  useEffect(() => {
-    const requested = new URLSearchParams(window.location.search).get("interest");
-    const select = interestRef.current;
-    if (!select || !requested) return;
-    const value = interestAliases[requested] ?? requested;
-    if (interests.includes(value)) select.value = value;
-  }, []);
+  const requestedInterest = useSyncExternalStore(subscribeToLocation, getRequestedInterest, () => null);
+  const [interest, setInterest] = useState<string | null | undefined>(undefined);
+  const [preferredContact, setPreferredContact] = useState("Email");
+  const mobileRequired = preferredContact === "Telephone" || preferredContact === "WhatsApp";
 
   useEffect(() => {
     if (succeeded) window.scrollTo({ top: 0, behavior: "smooth" });
@@ -98,34 +105,34 @@ export function ContactContent() {
               <input id="enquiry-email" name="email" type="email" autoComplete="email" required maxLength={200} placeholder="Enter your email address" className={field} />
             </label>
             <div className={label}>
-              <label htmlFor="enquiry-mobile">Mobile number with country code</label>
+              <label htmlFor="enquiry-mobile">
+                Mobile number {mobileRequired ? <span className="text-red-600" aria-hidden="true">*</span> : <span className="font-normal text-slate-500">(optional)</span>}
+              </label>
               <div className="mt-2 flex gap-3">
-                <select
+                <EnquirySelect
                   id="enquiry-country-code"
                   name="countryCode"
-                  autoComplete="tel-country-code"
-                  aria-label="Country code"
-                  defaultValue=""
-                  className={`${field} mt-0 !w-28 shrink-0 px-2.5`}
-                >
-                  <option value="">Code</option>
-                  {COUNTRY_CODES.map(({ code, country }) => (
-                    <option key={`${country}-${code}`} value={code}>
-                      {code} ({country})
-                    </option>
-                  ))}
-                </select>
+                  ariaLabel="Country code"
+                  defaultValue="India"
+                  compact
+                  options={COUNTRY_CODES.map(({ code, country }) => ({ value: country, label: `${code} (${country})` }))}
+                  serialize={(country) => COUNTRY_CODES.find((option) => option.country === country)?.code ?? ""}
+                />
                 <input
                   id="enquiry-mobile"
                   name="mobile"
                   type="tel"
                   autoComplete="tel-national"
+                  required={mobileRequired}
                   aria-label="Mobile number"
                   placeholder="Enter your mobile number"
                   maxLength={30}
-                  className={`${field} mt-0 flex-1`}
+                  className={`${field} mt-0 min-w-0 flex-1`}
                 />
               </div>
+              {mobileRequired && (
+                <p className="mt-1.5 font-normal text-xs text-slate-500">Required for {preferredContact.toLowerCase()} contact. Please include your country code.</p>
+              )}
             </div>
             <label htmlFor="enquiry-organisation" className={label}>
               Organisation
@@ -133,17 +140,15 @@ export function ContactContent() {
             </label>
             <label htmlFor="enquiry-interest" className={label}>
               Area of interest <span className="text-red-600" aria-hidden="true">*</span>
-              <select ref={interestRef} id="enquiry-interest" name="interest" required defaultValue="" className={field}>
-                <option value="" disabled>Select your area of interest</option>
-                {interests.map((interest) => <option key={interest}>{interest}</option>)}
-              </select>
+              <EnquirySelect id="enquiry-interest" name="interest" required value={interest === undefined ? requestedInterest : interest} onValueChange={setInterest} placeholder="Select your area of interest" options={interests.map((value) => ({ value, label: value }))} />
             </label>
             <label htmlFor="enquiry-preferred-contact" className={label}>
               Preferred method of contact <span className="text-red-600" aria-hidden="true">*</span>
-              <select id="enquiry-preferred-contact" name="preferredContact" required defaultValue="Email" className={field}>
-                <option value="Email">Email</option>
-                <option value="Phone">Phone</option>
-              </select>
+              <EnquirySelect id="enquiry-preferred-contact" name="preferredContact" required value={preferredContact} onValueChange={(value) => setPreferredContact(value ?? "Email")} options={[
+                { value: "Email", label: "Email (recommended)" },
+                { value: "Telephone", label: "Telephone" },
+                { value: "WhatsApp", label: "WhatsApp" },
+              ]} />
             </label>
 
             <label htmlFor="enquiry-message" className={`${label}`}>
@@ -161,11 +166,11 @@ export function ContactContent() {
                 className="mt-1 h-4 w-4 shrink-0 rounded border-[#E4DFD5] accent-[#A8741F] focus:outline-none focus:ring-2 focus:ring-[#C89B59]/30"
               />
               <span>
-                I acknowledge that my enquiry will be treated confidentially in accordance with the{" "}
+                I have read the{" "}
                 <Link href="/privacy-policy" className="text-[#111827] underline decoration-[#C89B59] underline-offset-4 hover:text-[#A8741F]">
                   Privacy Policy
                 </Link>
-                . <span className="text-red-600" aria-hidden="true">*</span>
+                {" "}and understand how my information will be used to respond to this enquiry. <span className="text-red-600" aria-hidden="true">*</span>
               </span>
             </label>
 

@@ -59,7 +59,10 @@ export async function POST(request: Request) {
     return Response.json({ error: "Please acknowledge the Privacy Policy." }, { status: 400 });
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email) || /[\r\n]/.test(values.name + values.email + values.interest + values.preferredContact)) {
-    return Response.json({ error: "Please enter a valid name and email address." }, { status: 400 });
+    return Response.json({ error: "Please enter a valid email address." }, { status: 400 });
+  }
+  if ((values.preferredContact === "Telephone" || values.preferredContact === "WhatsApp") && !values.mobile) {
+    return Response.json({ error: "Please provide your mobile number, including the country code, so that we can contact you through your preferred communication channel." }, { status: 400 });
   }
   const { SMTP_HOST, SMTP_USER, SMTP_PASSWORD } = process.env;
   if (!SMTP_HOST || !SMTP_USER || !SMTP_PASSWORD) {
